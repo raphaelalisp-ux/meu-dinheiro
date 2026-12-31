@@ -527,7 +527,7 @@ function pintaImp(){
   if(!ok){poe('imp').h=`<h3>O que este gasto faz</h3><p class="peq" style="margin-top:6px">Digite o valor e veja o efeito no dia, no mês, na fatura e nas vendas, antes de lançar. Cada R$ 100 no cartão pedem ${esc(R$(100*porCem(agora(H).m)))} em vendas do time.</p>`;return}
   const i=impacto(g,ed),mm=MESES[i.m],fx=i.m<11,pa=fx?i.a.sai[i.m+1]:0,pb=fx?i.b.sai[i.m+1]:0,hj=i.mesmo&&!i.da.previa,depois=MESES.map((_,k)=>k).filter(k=>k>i.m+1&&i.b.sai[k]-i.a.sai[k]>.005);
   let ver;
-  if(i.rb<-.005){const al=Math.max(0,-i.rb)-Math.max(0,-i.ra);ver=`Vai ${R$(al)} além do limite de ${mm}. ${fx&&pb-pa>.005?Mai(MESES[i.m+1])+` passa a pedir ${R$(pb-pa)} a mais. `:''}Se puder esperar, espere. 💡`}
+  if(i.rb<-.005){const al=Math.max(0,-i.rb)-Math.max(0,-i.ra);ver=`Vai ${R$(al)} além do limite de ${mm}. ${fx&&pb-pa>.005?Mai(MESES[i.m+1])+` passa a pedir ${R$(pb-pa)} a mais${i.b.renda[i.m+1]-pb<-.005?', e isso já sai da reserva':''}. `:''}Se puder esperar, espere. 💡`}
   else if(hj&&g.data===H&&i.dd.sobra<-.005)ver=i.dd.amanha!=null?`Cabe em ${mm} e passa da cota de hoje. Amanhã a cota vira ${R$(i.dd.amanha)}. 🔄`:`Passa da cota de hoje, e ${mm} ainda fecha no limite. ✅`;
   else ver=hj?'Cabe no dia e no mês. ✅':`Cabe no limite de ${mm}. ✅`;
   const L=[];
@@ -629,7 +629,7 @@ function mes(){
   if(!P)return;const m=mv??R.t.m,at=m===R.t.m&&!R.t.fim,fut=m>R.t.m||(at&&R.t.previa),s=situacao(P,G,H,R,m),lim=P.limite[m],ga=R.gasto[m],DD=DIAS(m),mm=MESES[m];
   $('m-tit').textContent=Mai(mm);$('m-ant').disabled=!m;$('m-prox').disabled=m===11;
   let fr,px;const rs=lim-ga,dr=at&&R.t.dia?DD-R.t.dia:0;
-  if(fut){fr=`${Mai(mm)} ${at?'começa amanhã':'ainda não começou'}. O limite para as compras é de ${R$(lim)}, cerca de ${R$(lim/DD)} por dia.`;px=ga?`Já há ${R$(ga)} lançados neste mês.`:m<11?`O teto, com a renda prevista para ${MESES[m+1]}, é de ${R$(R.teto[m])}.`:''}
+  if(fut){fr=`${Mai(mm)} ${at?'começa amanhã':'ainda não começou'}. O limite para as compras é de ${R$(lim)}, cerca de ${R$(lim/DD)} por dia.`;px=ga?`Já há ${R$(ga)} lançados neste mês.`:m<11?`O teto, com a renda prevista para ${MESES[m+1]}, é de ${R$(R.teto[m])}.${Math.abs(R.teto[m]-lim)<.01?' É igual ao limite: passar dele já usa a reserva.':''}`:''}
   else if(s.tipo==='ordem'){fr=at?(s.cedo?`Você usou ${pc(ga/lim)} do limite. Nos primeiros 4 dias, a leitura olha só o que já foi gasto.`:`No ritmo atual, ${mm} fecha em ${R$(s.prev)}, dentro do limite de ${R$(lim)}.`):`${Mai(mm)} fechou em ${R$(ga)}, dentro do limite.`;px=at&&dr?`Próximo passo: siga em até ${R$(Math.max(0,rs)/dr)} por dia, a partir de amanhã.`:'Leve a sobra para a reserva. 💚'}
   else if(s.tipo==='atencao'){fr=`A previsão é fechar em ${R$(s.prev)}: ${R$(s.prev-lim)} além do limite e ainda dentro do teto. O mês seguinte se paga, e a reserva cresce menos.`;px=dr&&rs>0?`Próximo passo: ${R$(rs/dr)} por dia trazem o mês de volta ao limite.`:'Próximo passo: segurar as compras até o fim do mês.'}
   else{fr=s.passou&&s.prev>lim?`${at&&!s.cedo?`No ritmo atual, ${mm} fecharia em ${R$(s.prev)}`:`${Mai(mm)} está em ${R$(ga)}`}, acima do teto de ${R$(Math.max(0,s.teto))}.`:`O saldo previsto para o fim de ${MESES[Math.min(11,m+1)]} é de ${R$(s.saldoPrev)}, abaixo do plano e do menor saldo que você aceita.`;px=dr&&rs>0?`Próximo passo: segurar em ${R$(rs/dr)} por dia recoloca ${mm} no plano.`:'Próximo passo: segurar o cartão até o fim do mês.'}
