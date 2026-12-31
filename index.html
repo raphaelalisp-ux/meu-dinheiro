@@ -30,7 +30,7 @@ main>section{padding-bottom:12px}
 .card>h3+p{margin-top:4px}
 .tit{padding:calc(26px + env(safe-area-inset-top,0px)) 0 6px}.tit p{color:var(--ardosia);margin-top:6px;max-width:60ch}
 /* abas */
-.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--papel);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr) 74px minmax(0,1.5fr) minmax(0,1.5fr);background:var(--papel);border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bar a{display:grid;justify-items:center;align-content:center;gap:4px;height:var(--bar);font:500 .75rem/1.1 var(--sans);color:var(--ardosia);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
 .bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bar [aria-current]{color:var(--tinta);font-weight:700;border-top-color:var(--folha)}
@@ -72,6 +72,7 @@ legend{font-size:.92rem;font-weight:600;padding:0;margin-bottom:6px}
 .kv dd,.lin div>b,.diah .n{flex:none}
 .acoes{display:flex;gap:18px;margin-top:4px;flex-wrap:wrap}
 .vazio{padding:22px 0;color:var(--ardosia)}
+#v-comissao .nav-m h3{font-size:1.3rem}#c-res .card h3{margin-bottom:8px}#c-metas .c,#v-comissao .dob .c{align-content:end}
 /* números e barras */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:14px}.stats div{background:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}.stats dt{font-size:.875rem;color:var(--ardosia);line-height:1.35}.stats dd{letter-spacing:-.025em;font:700 1.3rem/1.25 var(--sans);margin-top:4px;white-space:nowrap}.stats .f{background:var(--mata);color:#fff}.stats .f dt{color:#cfe8d8}
 .chip{display:inline-flex;gap:8px;align-items:center;font-weight:700;padding:5px 12px;background:var(--menta)}.chip.atencao{background:#ffe9b8}.chip.ajustar{background:var(--ambar)}
@@ -99,16 +100,17 @@ body[data-v=gastar] .hoje .linha,body[data-v=gastar] .fatos dt{color:#a9ccb7}
 #ligar{position:fixed;inset:0;z-index:40;overflow:auto;background:#06281c;color:#f1f8f3;display:grid;align-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));color-scheme:dark;--mata:#c4f25c;--sobre:#06281c;--campo:#0b3a2a;--tinta:#f1f8f3;--salvia:#3f7d61;--folha:#c4f25c}
 #ligar form{width:min(440px,100%);margin:auto;display:grid;gap:16px}#ligar h2{font-size:2rem}#ligar p{color:#a9ccb7}
 .casa body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#06281c;z-index:25}
-@media(max-width:340px){.cats label{font-size:.625rem!important;letter-spacing:-.01em}}
+@media(max-width:374px){.bar a{font-size:.6875rem;letter-spacing:-.02em}}
+@media(max-width:340px){.bar a{font-size:.625rem}.cats label{font-size:.625rem!important;letter-spacing:-.01em}}
 @media(max-width:374px){.cats label{font-size:.65625rem}.valor{font-size:3.3rem}.fatos dd{font-size:1rem}.stats dd{font-size:1.1rem}.fatos dd{font-size:1rem}.card,.bloco{padding-inline:14px}.imp{padding:14px 12px}}
 @media(min-width:900px){
 body{padding-bottom:64px}
-.bar{position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--linha);padding:0 max(16px,calc(50% - 540px));grid-template-columns:repeat(5,auto);justify-content:center;gap:12px}
+.bar{position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--linha);padding:0 max(16px,calc(50% - 540px));grid-template-columns:repeat(6,auto);justify-content:center;gap:8px}
 .bar a{display:flex;align-items:center;gap:8px;font-size:1rem;padding:0 18px;border-top:0;border-bottom:3px solid transparent;margin:0}.bar [aria-current]{border-bottom-color:var(--folha)}
 .bar .meio{padding:0 18px;border:0}.bar .meio i{position:static;width:40px;height:40px;box-shadow:none}.bar .meio svg{width:22px;height:22px}
 .tit{padding-top:44px}h2{font-size:2.6rem}.hoje{padding:30px 0 34px}
 .hoje .w.cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:end}.hoje .linha{grid-column:1/-1}.fatos{margin-top:26px}.trilha{height:44px}
-.col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}.stats{grid-template-columns:repeat(4,1fr)}
+.col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}.stats{grid-template-columns:repeat(4,1fr)}.stats.dupla{grid-template-columns:1fr 1fr}
 .comp,.toast{bottom:24px}.card{padding:24px 26px}.bloco{padding:24px 26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(min-width:900px){.cats label{font-size:.8125rem}}
@@ -116,6 +118,7 @@ body{padding-bottom:64px}
 <nav class="bar" aria-label="Abas">
 <a href="#mes" data-v="mes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Mês</a>
 <a href="#fatura" data-v="fatura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h4"/></svg>Fatura</a>
+<a href="#comissao" data-v="comissao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Comissão</a>
 <a href="#gastar" data-v="gastar" class="meio" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>Gastar</a>
 <a href="#simular" data-v="simular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Simular</a>
 <a href="#plano" data-v="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Plano</a>
@@ -181,6 +184,27 @@ body{padding-bottom:64px}
   <label class="c" style="margin-top:14px"><span id="p-vrot">Vendas do time até agora</span><input id="p-vendas" inputmode="decimal" placeholder="0,00"></label><div id="p-vend"></div></div>
  <div class="card"><h3>Quanto cada gasto pede em vendas</h3><p class="mut peq" id="p-gsub"></p><div id="p-gastos"></div></div>
  <div class="card"><h3>Próximas faturas</h3><p class="leg"><span><i style="background:var(--mata)"></i>Já comprometido</span><span><i style="background:#8fd3a6"></i>Limite ainda livre</span></p><div id="p-fat"></div></div>
+ </div>
+</div></section>
+
+<section id="v-comissao"><div class="w">
+ <div class="tit"><h2>Comissão</h2><p id="c-sub"></p></div>
+ <div class="col2">
+ <div>
+ <form class="card" id="c" autocomplete="off" novalidate>
+  <div class="nav-m"><button type="button" id="c-ant" aria-label="Mês anterior">‹</button><h3 id="c-mes">Janeiro</h3><button type="button" id="c-prox" aria-label="Próximo mês">›</button></div>
+  <label class="c" for="c-v" id="c-rot" style="margin-top:16px">Quanto o time já vendeu</label>
+  <div class="quanto"><span aria-hidden="true">R$</span><input id="c-v" inputmode="decimal" placeholder="0,00" enterkeyhint="done"></div>
+  <fieldset class="seg" id="c-modo" aria-label="Tipo de comissão" style="margin-top:16px"><label><input type="radio" name="cmodo" value="fixo"><span id="c-l1">Fixo</span></label><label><input type="radio" name="cmodo" value="faixas"><span id="c-l2">Pela meta</span></label></fieldset>
+  <p class="peq mut" id="c-nota" style="margin-top:10px"></p>
+ </form>
+ </div>
+ <div id="c-res" aria-live="polite"></div>
+ </div>
+ <div class="card fina">
+  <details class="dob"><summary>Metas de 2027</summary><div><p class="mut peq" style="margin-bottom:12px">Só mudam o resultado no modo pela meta. Mês vazio repete a última meta preenchida.</p><div class="dois" id="c-metas"></div></div></details>
+  <details class="dob" style="border:0"><summary>Percentuais e imposto</summary><div class="grade" style="margin:0"><div class="dois"><label class="c">Percentual fixo<input id="c-pct" inputmode="decimal"></label><label class="c">Imposto (aprox.)<input id="c-imp" inputmode="decimal"></label><label class="c">Até 80% da meta<input id="c-f-0" inputmode="decimal"></label><label class="c">Acima de 80%<input id="c-f-1" inputmode="decimal"></label><label class="c">Acima de 90%<input id="c-f-2" inputmode="decimal"></label><label class="c">Acima de 100%<input id="c-f-3" inputmode="decimal"></label></div><label class="c">Fixo que cai na conta<input id="c-conta" inputmode="decimal" placeholder="nota fiscal + pró-labore"></label><p class="mut peq">Valores em %. Campo vazio volta ao valor do plano.</p></div></details>
+  <p class="mut peq" style="margin-top:12px">Esta aba só simula: não muda o plano nem a planilha. As vendas são as mesmas da aba Fatura.</p>
  </div>
 </div></section>
 
@@ -284,7 +308,7 @@ function calc(P,G,H,extra){
   const avulsos=z().map((_,m)=>soma(P.avulsos.map(f=>f.v[m]))+soma(P.projetos.filter(p=>p.on).map(p=>p.v[m])));
   /* limite ainda livre: conta como compra que ainda vai acontecer */
   const livre=z().map((_,m)=>m>t.m||(m===t.m&&!t.fim)?Math.max(0,P.limite[m]-gasto[m]):qtd[m]?0:P.limite[m]);
-  const igual=P.ref&&['fixo','modo','pct','liq'].every(k=>P.ref[k]===P[k]);
+  const igual=P.ref&&['fixo','modo','pct','liq'].every(k=>P.ref[k]===P[k])&&Math.abs(P.rendaPlano-liquido(P,P.vendaPadrao,0))<.05;
   const renda=z().map((_,m)=>{
     if(P.renda[m]!=null)return P.renda[m];
     if(!m)return 0;
@@ -334,6 +358,17 @@ function situacao(P,G,H,R,m){
   const baixo=sd<pl-1&&sd<P.minimo;
   const tipo=(teto!=null&&prev>teto+.005)||baixo?'ajustar':prev>lim+.005?'atencao':'ordem';
   return{tipo,cedo,ritmo,prev,teto,saldoPrev:sd,plano:pl,baixo,passou:teto!=null&&prev>teto+.005};
+}
+
+/* aba Comissão: só simula. P.com guarda as escolhas; o que estiver vazio vem do plano */
+const CORTE=[0,.8,.9,1];
+function metaCom(P,m){const C=(P.com||{}).metas||[],dono=k=>C[k]??(!k||P.meta[k]!==P.meta[k-1]?P.meta[k]:null);let k=m;while(k>0&&dono(k)==null)k--;return{v:dono(k),est:dono(m)==null}}
+function comiss(P,v,m){
+  const C=P.com||{},modo=C.modo||(P.modo==='faixas'?'faixas':'fixo'),fx=[3,4,4.5,5].map((x,i)=>(C.faixas||[])[i]??x),fixoPct=C.pct??P.pct,imp=C.imp??r2(1000*(100-P.liq))/1000,meta=metaCom(P,m),q=meta.v?v/meta.v:0,i=q>1?3:q>.9?2:q>.8?1:0,pct=modo==='faixas'?fx[i]:fixoPct;
+  const bruta=r2(v*pct/100),impC=r2(bruta*imp/100),conta=C.conta??null;
+  const R={modo,pct,fixoPct,fx,imp,meta:meta.v,est:meta.est,q,i,bruta,impC,fixo:P.fixo,conta,impF:conta==null?0:r2(conta-P.fixo),cai:conta==null?null:r2(conta+bruta),liq:r2(P.fixo+bruta-impC)};
+  if(modo==='faixas'&&i<3&&fx[i+1]>fx[i]){const alvo=r2(meta.v*CORTE[i+1])+.01;R.prox={falta:r2(alvo-.01-v),pct:fx[i+1],liq:comiss(P,alvo,m).liq}}
+  return R;
 }
 
 /* simulações viram um vetor de saídas a mais em cada mês */
@@ -700,6 +735,44 @@ function fatura(){
 }
 $('p-vendas').addEventListener('change',e=>{const v=num(e.target.value),p=structuredClone(P);(p.parcial??={})[R.t.m]=v>0?r2(v):0;grava('config/plano','set',p)});
 
+/* ---------- aba Comissão ---------- */
+let cm=null,cr=null,cv=null; /* mês visto; rascunho das escolhas e das vendas, enquanto digita */
+const pn=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:3})+'%',poeV=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v};
+const comP=()=>cr?{...P,com:cr}:P,comV=()=>cv??((P.parcial||{})[cm]||0);
+$('c-metas').innerHTML=MESES.map((m,i)=>`<label class="c"><span id="c-mr-${i}">${Mai(m)}</span><input id="c-m-${i}" inputmode="decimal"></label>`).join('');
+function comis(){
+  if(!P)return;cm??=R.t.m;const p=comP(),v=comV(),c=comiss(p,v,cm),mm=MESES[cm],mf=fatNome(cm+1),C=p.com||{};
+  $('c-sub').textContent=`As vendas de ${mm} chegam na sua conta em ${mf}.`;$('c-mes').textContent=Mai(mm);$('c-ant').disabled=!cm;$('c-prox').disabled=cm===11;$('c-rot').textContent=`Quanto o time já vendeu em ${mm}`;poeV('c-v',v?nf.format(v):'');
+  document.querySelectorAll('[name=cmodo]').forEach(r=>r.checked=r.value===c.modo);$('c-l1').textContent=pn(c.fixoPct)+' fixo';$('c-l2').textContent=`${pn(Math.min(...c.fx))} a ${pn(Math.max(...c.fx))}, pela meta`;
+  $('c-nota').textContent=c.modo==='fixo'?'O mesmo percentual para qualquer venda.':`Meta de ${mm}: ${R$(c.meta)}${c.est?' (estimativa)':''}. ${v?`Você está em ${pc(c.q)} dela, e a comissão é de ${pn(c.pct)}.`:'Digite as vendas para ver a sua faixa.'}`;
+  const pede=cm<11?R.sai[cm+1]:null,so=pede==null?0:r2(c.liq-pede);
+  poe('c-res').h=`<div class="bloco"><p class="mut">Líquido total, em ${mf}</p><p class="g1 n">${R$(c.liq)}</p><p>${pede==null?'Janeiro de 2028 fica fora deste plano.':so<-.02?`${Mai(mf)} pede ${R$(pede)}. Faltam ${R$(-so)}.`:so>.02?`Paga ${mf} e sobram ${R$(so)}. 🌿`:`Paga ${mf} na conta exata. 🎯`}</p></div>
+  <dl class="stats dupla"><div><dt>Cai na conta salário</dt><dd class="n">${c.cai==null?'–':R$(c.cai)}</dd></div><div><dt>Imposto aprox. sobre a comissão</dt><dd class="n">${R$(c.impC)}</dd></div></dl>
+  ${c.prox?`<div class="card fina"><p>🚀 Faltam ${R$(c.prox.falta)} em vendas para a próxima faixa. Acima disso, a comissão é de ${pn(c.prox.pct)}, e o líquido passa de <b class="n">${R$(c.prox.liq)}</b>.</p></div>`:''}
+  <div class="card fina"><h3>A conta</h3><dl><div class="kv"><dt>Comissão: ${pn(c.pct)} de ${R$(v)}</dt><dd class="n">${R$(c.bruta)}</dd></div>${c.cai==null?`<div class="kv"><dt>Fixo líquido</dt><dd class="n">+ ${R$(c.fixo)}</dd></div>`:`<div class="kv"><dt>Fixo que cai na conta</dt><dd class="n">+ ${R$(c.conta)}</dd></div><div class="kv"><dt><b>Cai na conta salário</b></dt><dd class="n"><b>${R$(c.cai)}</b></dd></div>`}<div class="kv"><dt>Imposto sobre a comissão (${pn(c.imp)})</dt><dd class="n">− ${R$(c.impC)}</dd></div>${c.impF?`<div class="kv"><dt>Imposto sobre o fixo</dt><dd class="n">− ${R$(c.impF)}</dd></div>`:''}<div class="kv"><dt><b>Líquido total</b></dt><dd class="n"><b>${R$(c.liq)}</b></dd></div></dl>${c.cai==null?'<p class="peq mut">Para ver quanto cai na conta, preencha o fixo em Percentuais e imposto.</p>':''}</div>`;
+  const n=x=>x==null?'':x.toLocaleString('pt-BR',{maximumFractionDigits:3});
+  poeV('c-pct',n(c.fixoPct));c.fx.forEach((x,i)=>poeV('c-f-'+i,n(x)));poeV('c-imp',n(c.imp));poeV('c-conta',c.conta==null?'':nf.format(c.conta));
+  for(let k=0;k<12;k++){const t=metaCom(p,k);poeV('c-m-'+k,t.est?'':nf.format(t.v));$('c-m-'+k).placeholder=nf.format(t.v);$('c-mr-'+k).textContent=Mai(MESES[k])+(t.est?' (estimativa)':'')}
+}
+/* digitando: recalcula na hora. ao sair do campo: guarda. campo vazio volta ao valor do plano */
+function comLe(e){
+  const id=e.target.id,t=e.target.value.trim(),x=num(t),ok=t!==''&&isFinite(x)&&x>=0;let k;
+  if(id==='c-v'){cv=ok?r2(x):0;return true}
+  const C=structuredClone(cr||P.com||{});
+  if(e.target.name==='cmodo')C.modo=e.target.value;
+  else if(id==='c-pct')C.pct=ok&&x<=100?x:null;
+  else if(id==='c-imp')C.imp=ok&&x<=100?x:null;
+  else if(id==='c-conta')C.conta=ok&&x?r2(x):null;
+  else if(k=/^c-f-(\d)$/.exec(id))(C.faixas??=[null,null,null,null])[k[1]]=ok&&x<=100?x:null;
+  else if(k=/^c-m-(\d+)$/.exec(id))(C.metas??=Array(12).fill(null))[k[1]]=ok&&x?r2(x):null;
+  else return false;
+  cr=C;return true;
+}
+$('v-comissao').addEventListener('input',e=>{if(P&&comLe(e))comis()});
+$('v-comissao').addEventListener('change',e=>{if(!P||!comLe(e))return;const p=structuredClone(P);if(e.target.id==='c-v')(p.parcial??={})[cm]=cv;else p.com=cr;cr=cv=null;if(JSON.stringify(p)!==JSON.stringify(P))grava('config/plano','set',p);else comis()});
+$('c').addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur()});
+const comMes=d=>{document.activeElement?.blur();cv=null;cm=Math.min(11,Math.max(0,cm+d));comis()};$('c-ant').onclick=()=>comMes(-1);$('c-prox').onclick=()=>comMes(1);
+
 /* ---------- aba Simular ---------- */
 let sims=LS.le('sims',[]);
 const TIPO={avista:'à vista',parcelada:'em parcelas',mensal:'por mês',anual:'por ano'};
@@ -834,9 +907,9 @@ $('pl-sai').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.text
 
 /* ---------- geral ---------- */
 let tt;function toast(t,des){const b=$('toast');b.hidden=false;b.firstElementChild.textContent=t;const u=b.lastElementChild;u.hidden=!des;u.onclick=()=>{b.hidden=true;des()};clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,des?9e3:6e3)}
-const VISTA={gastar(){heroi();pintaFlash();lista();pintaImp()},mes,fatura,simular:simula,plano:ano};let vis='gastar';
+const VISTA={gastar(){heroi();pintaFlash();lista();pintaImp()},mes,fatura,comissao:comis,simular:simula,plano:ano};let vis='gastar';
 function tudo(){if(!P){sal();return}R=calc(P,G,H);D=doDia(P,G,H);FX=partida()!=null?flash(partida(),GF,H):null;heroi();VISTA[vis]();sal()}
-function vai(v,h=true){if(!VISTA[v])v='gastar';const mu=v!==vis;vis=v;document.body.dataset.v=v;document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.bar a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h&&location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch{}if(mu){scrollTo(0,0);$('toast').hidden=true;if(v==='mes')mv=null}if(P)tudo()}
+function vai(v,h=true){if(!VISTA[v])v='gastar';const mu=v!==vis;vis=v;document.body.dataset.v=v;document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.bar a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h&&location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch{}if(mu){scrollTo(0,0);$('toast').hidden=true;if(v==='mes')mv=null;if(v==='comissao')cm=cr=cv=null}if(P)tudo()}
 document.querySelector('.bar').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();vai(a.dataset.v)}});addEventListener('hashchange',()=>vai(location.hash.slice(1),false));
 $('f-cats').innerHTML+=CATS.map(c=>`<label><input type="radio" name="cat" value="${c[2]}" aria-label="${c[2]}"><em aria-hidden="true">${c[0]}</em>${c[1]}</label>`).join('');
 $('f-n').innerHTML='<option value="1">À vista</option>'+Array.from({length:23},(_,i)=>`<option value="${i+2}">${i+2}x</option>`).join('');$('s-n').innerHTML=Array.from({length:23},(_,i)=>`<option value="${i+2}"${i===1?' selected':''}>${i+2}x</option>`).join('');
