@@ -203,7 +203,7 @@ body{padding-bottom:64px}
  </div>
  <div class="card fina">
   <details class="dob"><summary>Metas de 2027</summary><div><p class="mut peq" style="margin-bottom:12px">Só mudam o resultado no modo pela meta. Mês vazio repete a última meta preenchida.</p><div class="dois" id="c-metas"></div></div></details>
-  <details class="dob" style="border:0"><summary>Percentuais e imposto</summary><div class="grade" style="margin:0"><div class="dois"><label class="c">Percentual fixo<input id="c-pct" inputmode="decimal"></label><label class="c">Imposto (aprox.)<input id="c-imp" inputmode="decimal"></label><label class="c">Até 80% da meta<input id="c-f-0" inputmode="decimal"></label><label class="c">Acima de 80%<input id="c-f-1" inputmode="decimal"></label><label class="c">Acima de 90%<input id="c-f-2" inputmode="decimal"></label><label class="c">Acima de 100%<input id="c-f-3" inputmode="decimal"></label></div><label class="c">Fixo que cai na conta<input id="c-conta" inputmode="decimal" placeholder="nota fiscal + pró-labore"></label><p class="mut peq">Valores em %. Campo vazio volta ao valor do plano.</p></div></details>
+  <details class="dob" style="border:0"><summary>Percentuais e imposto</summary><div class="grade" style="margin:0"><div class="dois"><label class="c">Percentual fixo<input id="c-pct" inputmode="decimal"></label><label class="c">DAS sobre a nota<input id="c-imp" inputmode="decimal"></label><label class="c">Até 80% da meta<input id="c-f-0" inputmode="decimal"></label><label class="c">Acima de 80%<input id="c-f-1" inputmode="decimal"></label><label class="c">Acima de 90%<input id="c-f-2" inputmode="decimal"></label><label class="c">Acima de 100%<input id="c-f-3" inputmode="decimal"></label></div><div class="dois"><label class="c">Parte fixa da nota (R$)<input id="c-nota-f" inputmode="decimal" placeholder="0,00"></label><label class="c">Pró-labore líquido (R$)<input id="c-folha" inputmode="decimal" placeholder="0,00"></label></div><p class="mut peq">Os seis primeiros campos são em %. Percentual vazio volta ao valor do plano.</p></div></details>
   <p class="mut peq" style="margin-top:12px">Esta aba só simula: não muda o plano nem a planilha. As vendas são as mesmas da aba Fatura.</p>
  </div>
 </div></section>
@@ -249,7 +249,7 @@ body{padding-bottom:64px}
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DIAS=m=>new Date(2027,m+1,0).getDate();
 const soma=a=>a.reduce((s,x)=>s+(+x||0),0);
-const r2=x=>Math.round((x+Number.EPSILON*Math.sign(x))*100)/100;
+const r2=x=>Math.sign(x)*Math.round(Math.abs(x)*100+1e-7)/100;
 const mesDe=d=>+d.slice(5,7)-1, diaDe=d=>+d.slice(8,10);
 
 /* antes de 2027: prévia de janeiro (dia 0). depois: dezembro fechado */
@@ -364,9 +364,10 @@ function situacao(P,G,H,R,m){
 const CORTE=[0,.8,.9,1];
 function metaCom(P,m){const C=(P.com||{}).metas||[],dono=k=>C[k]??(!k||P.meta[k]!==P.meta[k-1]?P.meta[k]:null);let k=m;while(k>0&&dono(k)==null)k--;return{v:dono(k),est:dono(m)==null}}
 function comiss(P,v,m){
-  const C=P.com||{},modo=C.modo||(P.modo==='faixas'?'faixas':'fixo'),fx=[3,4,4.5,5].map((x,i)=>(C.faixas||[])[i]??x),fixoPct=C.pct??P.pct,imp=C.imp??r2(1000*(100-P.liq))/1000,meta=metaCom(P,m),q=meta.v?v/meta.v:0,i=q>1?3:q>.9?2:q>.8?1:0,pct=modo==='faixas'?fx[i]:fixoPct;
-  const bruta=r2(v*pct/100),impC=r2(bruta*imp/100),conta=C.conta??null;
-  const R={modo,pct,fixoPct,fx,imp,meta:meta.v,est:meta.est,q,i,bruta,impC,fixo:P.fixo,conta,impF:conta==null?0:r2(conta-P.fixo),cai:conta==null?null:r2(conta+bruta),liq:r2(P.fixo+bruta-impC)};
+  const C=P.com||{},modo=C.modo||(P.modo==='faixas'?'faixas':'fixo'),fx=[3,4,4.5,5].map((x,i)=>(C.faixas||[])[i]??x),fixoPct=C.pct??P.pct,imp=C.imp??r2(1000*(100-P.liq))/1000,tem=C.nota!=null&&C.folha!=null,meta=metaCom(P,m),q=meta.v?v/meta.v:0,i=q>1?3:q>.9?2:q>.8?1:0,pct=modo==='faixas'?fx[i]:fixoPct;
+  /* o DAS incide sobre a nota inteira: parte fixa mais comissão */
+  const bruta=r2(v*pct/100),nota=r2(bruta+(tem?C.nota:0)),das=r2(nota*imp/100),cai=tem?r2(nota+C.folha):null;
+  const R={modo,pct,fixoPct,fx,imp,meta:meta.v,est:meta.est,q,i,bruta,das,fixo:P.fixo,notaFixa:C.nota??null,folha:C.folha??null,nota,cai,liq:r2(tem?cai-das:P.fixo+bruta-das)};
   if(modo==='faixas'&&i<3&&fx[i+1]>fx[i]){const alvo=r2(meta.v*CORTE[i+1])+.01;R.prox={falta:r2(alvo-.01-v),pct:fx[i+1],liq:comiss(P,alvo,m).liq}}
   return R;
 }
@@ -747,11 +748,11 @@ function comis(){
   $('c-nota').textContent=c.modo==='fixo'?'O mesmo percentual para qualquer venda.':`Meta de ${mm}: ${R$(c.meta)}${c.est?' (estimativa)':''}. ${v?`Você está em ${pc(c.q)} dela, e a comissão é de ${pn(c.pct)}.`:'Digite as vendas para ver a sua faixa.'}`;
   const pede=cm<11?R.sai[cm+1]:null,so=pede==null?0:r2(c.liq-pede);
   poe('c-res').h=`<div class="bloco"><p class="mut">Líquido total, em ${mf}</p><p class="g1 n">${R$(c.liq)}</p><p>${pede==null?'Janeiro de 2028 fica fora deste plano.':so<-.02?`${Mai(mf)} pede ${R$(pede)}. Faltam ${R$(-so)}.`:so>.02?`Paga ${mf} e sobram ${R$(so)}. 🌿`:`Paga ${mf} na conta exata. 🎯`}</p></div>
-  <dl class="stats dupla"><div><dt>Cai na conta salário</dt><dd class="n">${c.cai==null?'–':R$(c.cai)}</dd></div><div><dt>Imposto aprox. sobre a comissão</dt><dd class="n">${R$(c.impC)}</dd></div></dl>
+  <dl class="stats dupla"><div><dt>Cai na conta salário</dt><dd class="n">${c.cai==null?'–':R$(c.cai)}</dd></div><div><dt>DAS estimado sobre a nota</dt><dd class="n">${R$(c.das)}</dd></div></dl>
   ${c.prox?`<div class="card fina"><p>🚀 Faltam ${R$(c.prox.falta)} em vendas para a próxima faixa. Acima disso, a comissão é de ${pn(c.prox.pct)}, e o líquido passa de <b class="n">${R$(c.prox.liq)}</b>.</p></div>`:''}
-  <div class="card fina"><h3>A conta</h3><dl><div class="kv"><dt>Comissão: ${pn(c.pct)} de ${R$(v)}</dt><dd class="n">${R$(c.bruta)}</dd></div>${c.cai==null?`<div class="kv"><dt>Fixo líquido</dt><dd class="n">+ ${R$(c.fixo)}</dd></div>`:`<div class="kv"><dt>Fixo que cai na conta</dt><dd class="n">+ ${R$(c.conta)}</dd></div><div class="kv"><dt><b>Cai na conta salário</b></dt><dd class="n"><b>${R$(c.cai)}</b></dd></div>`}<div class="kv"><dt>Imposto sobre a comissão (${pn(c.imp)})</dt><dd class="n">− ${R$(c.impC)}</dd></div>${c.impF?`<div class="kv"><dt>Imposto sobre o fixo</dt><dd class="n">− ${R$(c.impF)}</dd></div>`:''}<div class="kv"><dt><b>Líquido total</b></dt><dd class="n"><b>${R$(c.liq)}</b></dd></div></dl>${c.cai==null?'<p class="peq mut">Para ver quanto cai na conta, preencha o fixo em Percentuais e imposto.</p>':''}</div>`;
+  <div class="card fina"><h3>A conta</h3><dl><div class="kv"><dt>Comissão: ${pn(c.pct)} de ${R$(v)}</dt><dd class="n">${R$(c.bruta)}</dd></div>${c.cai==null?`<div class="kv"><dt>Fixo líquido</dt><dd class="n">+ ${R$(c.fixo)}</dd></div>`:`<div class="kv"><dt>Parte fixa da nota</dt><dd class="n">+ ${R$(c.notaFixa)}</dd></div><div class="kv"><dt><b>Nota fiscal</b></dt><dd class="n"><b>${R$(c.nota)}</b></dd></div><div class="kv"><dt>Pró-labore líquido</dt><dd class="n">+ ${R$(c.folha)}</dd></div><div class="kv"><dt><b>Cai na conta salário</b></dt><dd class="n"><b>${R$(c.cai)}</b></dd></div>`}<div class="kv"><dt>DAS estimado sobre a nota (${c.imp.toLocaleString('pt-BR',{maximumFractionDigits:2})}%)</dt><dd class="n">− ${R$(c.das)}</dd></div><div class="kv"><dt><b>Líquido total</b></dt><dd class="n"><b>${R$(c.liq)}</b></dd></div></dl>${c.cai==null?'<p class="peq mut">Para ver quanto cai na conta, preencha a parte fixa da nota e o pró-labore em Percentuais e imposto.</p>':''}</div>`;
   const n=x=>x==null?'':x.toLocaleString('pt-BR',{maximumFractionDigits:3});
-  poeV('c-pct',n(c.fixoPct));c.fx.forEach((x,i)=>poeV('c-f-'+i,n(x)));poeV('c-imp',n(c.imp));poeV('c-conta',c.conta==null?'':nf.format(c.conta));
+  poeV('c-pct',n(c.fixoPct));c.fx.forEach((x,i)=>poeV('c-f-'+i,n(x)));poeV('c-imp',c.imp.toLocaleString('pt-BR',{maximumFractionDigits:4}));poeV('c-nota-f',c.notaFixa==null?'':nf.format(c.notaFixa));poeV('c-folha',c.folha==null?'':nf.format(c.folha));
   for(let k=0;k<12;k++){const t=metaCom(p,k);poeV('c-m-'+k,t.est?'':nf.format(t.v));$('c-m-'+k).placeholder=nf.format(t.v);$('c-mr-'+k).textContent=Mai(MESES[k])+(t.est?' (estimativa)':'')}
 }
 /* digitando: recalcula na hora. ao sair do campo: guarda. campo vazio volta ao valor do plano */
@@ -762,7 +763,8 @@ function comLe(e){
   if(e.target.name==='cmodo')C.modo=e.target.value;
   else if(id==='c-pct')C.pct=ok&&x<=100?x:null;
   else if(id==='c-imp')C.imp=ok&&x<=100?x:null;
-  else if(id==='c-conta')C.conta=ok&&x?r2(x):null;
+  else if(id==='c-nota-f')C.nota=ok?r2(x):null;
+  else if(id==='c-folha')C.folha=ok?r2(x):null;
   else if(k=/^c-f-(\d)$/.exec(id))(C.faixas??=[null,null,null,null])[k[1]]=ok&&x<=100?x:null;
   else if(k=/^c-m-(\d+)$/.exec(id))(C.metas??=Array(12).fill(null))[k[1]]=ok&&x?r2(x):null;
   else return false;
