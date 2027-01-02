@@ -44,7 +44,7 @@ main>section{padding-bottom:12px}
 .hoje h1{font-size:1.25rem;margin-top:18px}
 .valor{font:700 clamp(3.2rem,16.5vw,6.2rem)/1 var(--sans);letter-spacing:-.045em;margin:8px 0 14px;white-space:nowrap}.valor small{font-size:.4em;letter-spacing:-.02em;vertical-align:.72em;margin-right:.18em}
 .hoje .msg{font-size:1.06rem;line-height:1.45;max-width:46ch}
-.trilha{display:flex;gap:2px;margin:20px 0 0;height:26px}.trilha i{flex:1;background:rgba(255,255,255,.2)}.trilha .bom{background:#6fd08f}.trilha .mais{background:var(--ambar)}.trilha .dia{background:var(--lima);box-shadow:0 5px 0 -1px var(--lima),0 -5px 0 -1px var(--lima)}
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:20px 0 0}.trilha span{display:block}.trilha i{display:block;height:14px;background:rgba(255,255,255,.2)}.trilha u{display:block;height:100%;background:#6fd08f}.trilha .at i{box-shadow:0 0 0 2px var(--lima)}.trilha .at u{background:var(--lima)}.trilha .mais,.trilha .at .mais{background:var(--ambar)}.trilha b{display:block;margin-top:7px;font-size:.8125rem;font-weight:500;color:#cfe8d8}.trilha .at b{color:#fff;font-weight:700}
 .fatos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:20px}.fatos dt{font-size:.8125rem;color:#cfe8d8;line-height:1.3}.fatos dd{letter-spacing:-.02em;font:700 1.16rem/1.3 var(--sans);margin-top:2px;white-space:nowrap}
 /* lançar */
 .quanto{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--mata);margin-top:4px}.quanto span{font:700 1.5rem/1 var(--sans);color:var(--ardosia)}
@@ -121,7 +121,7 @@ body{padding-bottom:64px}
 .bar a{display:flex;align-items:center;gap:8px;font-size:1rem;padding:0 18px;border-top:0;border-bottom:3px solid transparent;margin:0}.bar [aria-current]{border-bottom-color:var(--folha)}
 .bar .meio{padding:0 18px;border:0}.bar .meio i{position:static;width:40px;height:40px;box-shadow:none}.bar .meio svg{width:22px;height:22px}
 #b,#e,#f,#fl,#x,#x-pix{scroll-margin-top:84px}.tit{padding-top:44px}h2{font-size:2.6rem}.hoje{padding:30px 0 34px}
-.hoje .w.cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:end}.hoje .linha{grid-column:1/-1}.fatos{margin-top:26px}.trilha{height:44px}
+.hoje .w.cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:end}.hoje .linha{grid-column:1/-1}.fatos{margin-top:26px}.trilha i{height:22px}
 .col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}.stats{grid-template-columns:repeat(4,1fr)}.stats.dupla{grid-template-columns:1fr 1fr}
 .comp,.toast{bottom:24px}.card{padding:24px 26px}.bloco{padding:24px 26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -142,9 +142,9 @@ body{padding-bottom:64px}
 <section id="v-gastar" class="on">
 <div class="hoje"><div class="w cab">
  <div class="linha"><span id="h-data">Meu dinheiro 2027</span><span id="h-salvo" role="status">Abrindo…</span></div>
- <div><h1 id="h-rot">Para gastar hoje</h1><p class="valor n" id="h-val"><small>R$</small>–</p><p class="msg" id="h-msg">Buscando o seu plano.</p></div>
- <div><div class="trilha" id="h-tri" role="img" aria-label="Dias do mês"></div>
- <dl class="fatos"><div><dt id="h-f1t">Resta no mês</dt><dd class="n" id="h-f1">–</dd></div><div><dt>Dias pela frente</dt><dd id="h-f2">–</dd></div><div><dt>Dias no plano</dt><dd id="h-f3">–</dd></div></dl></div>
+ <div><h1 id="h-rot">Para gastar neste fim de semana</h1><p class="valor n" id="h-val"><small>R$</small>–</p><p class="msg" id="h-msg">Buscando o seu plano.</p></div>
+ <div><div class="trilha" id="h-tri" role="img" aria-label="Fins de semana do mês"></div>
+ <dl class="fatos"><div><dt id="h-f1t">Resta no mês</dt><dd class="n" id="h-f1">–</dd></div><div><dt id="h-f2t">Por dia</dt><dd class="n" id="h-f2">–</dd></div><div><dt>Fim de semana</dt><dd id="h-f3">–</dd></div></dl></div>
 </div></div>
 <div class="w">
 <div class="aviso" id="aviso" hidden></div>
@@ -470,6 +470,21 @@ function saldos(P,L,H){
   return CONTAS.map(([k,n])=>{const s={v:0,d:'2027-01-01',ja:0,em:0,...P.saldos[k]},depois=r2(s.ja-saiuDe(L,k,s.d,H));return{k,n,...s,depois,agora:r2(s.v+depois)}});
 }
 
+/* fins de semana do mês: sexta, sábado e domingo. Cada um pertence ao mês do seu sábado. O período vai da segunda anterior até o domingo;
+   o primeiro começa no dia 1, e o último vai até o fim do mês, para nenhum dia ficar de fora */
+function fins(m){const D=DIAS(m),S=[];for(let d=1;d<=D;d++)if(new Date(2027,m,d).getDay()===6)S.push(d);return S.map((s,i)=>({sab:s,sex:Math.max(1,s-1),dom:Math.min(D,s+1),ini:i?S[i-1]+2:1,fim:i<S.length-1?s+1:D}))}
+/* limite dividido pelos fins de semana que faltam, contando o atual */
+function porFim(lim,porDia,m,t){
+  const L=fins(m),n=L.length,resto=lim-soma(porDia);let ac=0;
+  L.forEach((f,i)=>{f.gasto=soma(porDia.slice(f.ini,f.fim+1));f.cota=Math.max(0,lim-ac)/(n-i);ac+=f.gasto});
+  if(m>t.m)L.forEach(f=>f.cota=lim/n);
+  if(m!==t.m)return{L,n,resto};
+  const k=t.fim?n-1:t.previa?0:L.findIndex(f=>t.dia<=f.fim),f=L[k],depois=n-1-k,cota=Math.max(0,lim-(lim-resto-f.gasto))/(n-k),sobra=cota-f.gasto;
+  const prox=depois?Math.max(0,resto-Math.max(0,sobra))/depois:null,parar=depois?Math.max(0,resto)/depois:null;
+  f.cota=cota;for(let j=k+1;j<n;j++)L[j].cota=prox;
+  return{L,n,k,resto,cota,gasto:f.gasto,sobra,depois,prox,parar,...(({sex,dom,ini,fim})=>({sex,dom,ini,fim}))(f),agora:t.previa||t.dia<f.sex?'antes':t.dia<=f.dom?'nele':'depois'};
+}
+
 /* o dia de hoje dentro do limite do mês */
 function doDia(P,G,H){
   const t=agora(H),m=t.m,D=DIAS(m),lim=P.limite[m];
@@ -483,7 +498,7 @@ function doDia(P,G,H){
   for(let d=1;d<=D;d++){cotas[d]=Math.max(0,lim-ac)/(D-d+1);ac+=porDia[d]}
   const bons=t.dia?porDia.slice(1,t.dia+1).filter((v,i)=>v<=cotas[i+1]+.005).length:0;
   const amanha=t.previa?null:t.dia<D?Math.max(0,resto)/(D-t.dia):null;
-  return{...t,D,lim,total,porDia,cotas,hojeG,rest,cota,sobra:cota-hojeG,resto,bons,amanha,doMes};
+  return{...t,D,lim,total,porDia,cotas,hojeG,rest,cota,sobra:cota-hojeG,resto,bons,amanha,doMes,fs:porFim(lim,porDia,m,t)};
 }
 
 /* situação do mês, pelas regras do projeto */
@@ -689,24 +704,25 @@ function impacto(g,sem){
 }
 
 /* ---------- aba Gastar ---------- */
+/* até quando vale a cota: o fim de semana em curso, o próximo ou o que restou do mês */
+const quandoFs=d=>{const f=d.fs;return f.agora==='nele'?'neste fim de semana':f.agora==='depois'||f.fim<f.dom?`até o fim de ${MESES[d.m]}`:new Date(2027,d.m,f.dom).getDay()?`até o dia ${f.dom}`:`até domingo, dia ${f.dom}`};
 function heroi(){
   if(!P)return;const d=D,mes=MESES[d.m],hj=deIso(H);
   $('h-data').textContent=hj.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  let rot='Para gastar hoje',v=d.sobra,msg;
-  const am=d.amanha!=null?R$(d.amanha):'';
-  if(d.previa){rot=`Por dia, em ${mes}`;v=d.cota;msg=`${H==='2026-12-31'?'Amanhã começa':'O controle começa em'} ${mes==='janeiro'?'janeiro':mes}, com ${R$(d.resto)} para o mês inteiro. Ano novo, conta limpa. 🌱`}
+  const f=d.fs,q=quandoFs(d),n=f.depois,cada=v=>n===1?`o próximo fim de semana tem ${R$(v)}`:`os próximos ${n} fins de semana têm ${R$(v)} cada`;
+  let rot='Para gastar '+q,v=f.sobra,msg;
+  if(d.previa){rot=`Por fim de semana, em ${mes}`;v=f.cota;msg=`${H==='2026-12-31'?'Amanhã começa':'O controle começa em'} ${mes}, com ${R$(d.resto)} para ${f.n} fins de semana. Ano novo, conta limpa. 🌱`}
   else if(d.fim){rot='2027 fechado';v=Math.max(0,d.resto);msg='O ano terminou. Peça ao Claude o plano do próximo. 🏁'}
   else if(d.resto<-.005){rot=`Limite de ${mes} usado`;v=0;msg=`Passou ${R$(-d.resto)} do limite. ${d.amanha!=null?`Cada compra que você segura até o dia ${d.D} é dinheiro que ${fatNome(d.m+1)} não precisa pedir. 💚`:'Mês novo amanhã, limite novo. 🌱'}`}
-  else if(d.sobra<-.005){rot='Hoje passou da cota';v=-d.sobra;msg=d.amanha!=null?`Dá para ajustar: de amanhã em diante, ${am} por dia mantém ${mes} no plano. 🔄`:`É o último dia, e ${mes} ainda fecha com ${R$(d.resto)} de sobra. 🏁`}
-  else if(d.amanha==null)msg=`Último dia do mês. Parando aqui, ${mes} fecha com ${R$(d.resto)} de sobra. 🏁`;
-  else if(d.hojeG<.005)msg=`Dia livre até aqui. Se fechar em zero, amanhã você tem ${am}. ☀️`;
-  else if(d.sobra<.01)msg=`Cota de hoje usada na medida. Amanhã você tem ${am}. 🎯`;
-  else msg=`Você usou ${R$(d.hojeG)} hoje e está dentro do plano. Parando aqui, amanhã tem ${am}. 🌱`;
+  else if(f.sobra<-.005){rot=f.agora==='nele'?'Este fim de semana passou da cota em':'A semana passou da cota em';v=-f.sobra;msg=`Dá para ajustar: daqui em diante, ${cada(f.parar)}, e ${mes} segue no plano. 🔄`}
+  else if(!n)msg=d.amanha==null?`Último dia do mês. Parando aqui, ${mes} fecha com ${R$(d.resto)} de sobra. 🏁`:f.agora==='depois'?`Os fins de semana de ${mes} já passaram. Isto é o que resta do limite. 🏁`:`É o último fim de semana de ${mes}, de ${f.sex} a ${f.dom}. O que sobrar fica na reserva. 🏁`;
+  else if(f.sobra<.01)msg=`Cota usada na medida. Agora, ${cada(f.parar)}. 🎯`;
+  else msg=(f.gasto<.005?'Nada gasto até aqui.':`Você usou ${R$(f.gasto)} de ${R$(f.cota)}.`)+(f.agora==='antes'?` O próximo fim de semana é de ${f.sex} a ${f.dom}, e o que você gastar até lá sai daqui.`:` Parando aqui, ${cada(f.parar)}. 🌱`);
   $('h-rot').textContent=rot;$('h-val').innerHTML=`<small>R$</small>${esc(nf.format(Math.max(0,Math.round(v*100)/100)))}`;$('h-msg').textContent=msg;
-  poe('h-tri').h=Array.from({length:d.D},(_,i)=>{const k=i+1,p=d.dia&&k<d.dia,ok=d.porDia[k]<=d.cotas[k]+.005;return`<i class="${k===d.dia?'dia':p?ok?'bom':'mais':''}" title="Dia ${k}${d.porDia[k]?': '+esc(R$(d.porDia[k])):''}"></i>`}).join('');
-  $('h-tri').setAttribute('aria-label',d.dia?`Dia ${d.dia} de ${d.D}. ${d.bons} dentro do plano.`:`${d.D} dias pela frente`);
+  poe('h-tri').h=f.L.map((x,i)=>{const at=i===f.k&&!d.previa,al=x.gasto>x.cota+.005;return`<span class="${at?'at':''}"><i><u class="${al?'mais':''}" style="width:${x.gasto?Math.min(100,x.cota?x.gasto/x.cota*100:100):0}%"></u></i><b>${x.sex===x.dom?x.sex:x.sex+' a '+x.dom}</b></span>`}).join('');
+  $('h-tri').setAttribute('aria-label',`Fins de semana de ${mes}: ${f.L.map((x,i)=>`${x.sex} a ${x.dom}, ${x.gasto||i<=f.k?`gasto de ${R$(x.gasto)} para uma cota de ${R$(x.cota)}`:`cota de ${R$(x.cota)}`}`).join('; ')}.`);
   $('h-f1t').textContent=d.resto<0?'Além do limite':'Resta em '+mes;$('h-f1').textContent=R$(Math.abs(d.resto));
-  $('h-f2').textContent=d.previa?d.D:Math.max(0,d.D-d.dia);$('h-f3').textContent=d.dia?`${d.bons} de ${d.dia}`:'0';
+  $('h-f2t').textContent='Por dia corrido';$('h-f2').textContent=R$(Math.max(0,d.resto)/d.rest);$('h-f3').textContent=`${f.k+1}º de ${f.n}`;
 }
 let ed=null; /* id em edição */
 const fpag=()=>document.querySelector('[name=pag]:checked').value,fcat=()=>document.querySelector('[name=cat]:checked')?.value||'';
@@ -718,15 +734,15 @@ function pintaImp(){
   if(!P)return;const pv=agora(H).previa,op=$('f-quando').options;op[0].textContent=pv?'1º de janeiro':'Hoje';op[1].hidden=op[1].disabled=!!pv;$('f-dw').hidden=$('f-quando').value!=='outro';$('f-n').disabled=!cartao({pag:fpag()});
   const tf=partida()!=null,tp=podePoup();for(const r of document.querySelectorAll('[name=pag]')){const x=r.value==='Flash'?!tf:r.value==='Poupança'?!tp:r.value==='Carteira'?!podeConta():false;r.disabled=x;if(x&&r.checked)document.querySelector('[name=pag][value=Visa]').checked=true}$('f-nota').hidden=tf&&tp&&podeConta();
   const g=rasc(),ok=g.valor>0&&/^2027-\d\d-\d\d$/.test(g.data);if(noFlash(g)){impFlash(g,ok);return}
-  if(!ok){poe('imp').h=`<h3>O que este gasto faz</h3><p class="peq" style="margin-top:6px">Digite o valor e veja o efeito no dia, no mês, na fatura e nas vendas, antes de lançar. Cada R$ 100 no cartão pedem ${esc(R$(100*porCem(agora(H).m)))} em vendas do time.</p>`;return}
+  if(!ok){poe('imp').h=`<h3>O que este gasto faz</h3><p class="peq" style="margin-top:6px">Digite o valor e veja o efeito no fim de semana, no mês, na fatura e nas vendas, antes de lançar. Cada R$ 100 no cartão pedem ${esc(R$(100*porCem(agora(H).m)))} em vendas do time.</p>`;return}
   const i=impacto(g,ed),mm=MESES[i.m],fx=i.m<11,pa=fx?i.a.sai[i.m+1]:0,pb=fx?i.b.sai[i.m+1]:0,hj=i.mesmo&&!i.da.previa,depois=MESES.map((_,k)=>k).filter(k=>k>i.m+1&&i.b.sai[k]-i.a.sai[k]>.005);
   let ver;
   if(i.rb<-.005){const al=Math.max(0,-i.rb)-Math.max(0,-i.ra);ver=`Vai ${R$(al)} além do limite de ${mm}. ${fx&&pb-pa>.005?Mai(MESES[i.m+1])+` passa a pedir ${R$(pb-pa)} a mais${i.b.renda[i.m+1]-pb<-.005?', e isso já sai da reserva':''}. `:''}Se puder esperar, espere. 💡`}
-  else if(hj&&g.data===H&&i.dd.sobra<-.005)ver=i.dd.amanha!=null?`Cabe em ${mm} e passa da cota de hoje. Amanhã a cota vira ${R$(i.dd.amanha)}. 🔄`:`Passa da cota de hoje, e ${mm} ainda fecha no limite. ✅`;
-  else ver=hj?'Cabe no dia e no mês. ✅':`Cabe no limite de ${mm}. ✅`;
+  else if(hj&&i.dd.fs.sobra<-.005)ver=`Cabe em ${mm} e passa da cota ${i.dd.fs.agora==='nele'?'deste fim de semana':'da semana'}. ${i.dd.fs.depois===1?'O próximo fica':`Os próximos ${i.dd.fs.depois} ficam`} com ${R$(i.dd.fs.parar)}${i.dd.fs.depois===1?'':' cada'}. 🔄`;
+  else ver=hj?`Cabe ${i.dd.fs.agora==='nele'?'no fim de semana':'na semana'} e no mês. ✅`:`Cabe no limite de ${mm}. ✅`;
   const L=[];
-  if(hj)L.push(`<li><span>☀️</span><span>${i.dd.sobra<-.005?'Hoje passa da cota em':'Ainda sobra hoje'}</span>${N(Math.abs(i.dd.sobra))}<small>Antes: ${R$(i.da.sobra)}</small></li>`);
-  else if(i.mesmo)L.push(`<li><span>☀️</span><span>Por dia, em ${mm}</span>${N(i.dd.cota)}<small>Antes: ${R$(i.da.cota)}</small></li>`);
+  if(hj)L.push(`<li><span>☀️</span><span>${i.dd.fs.sobra<-.005?'Passa da cota em':'Ainda sobra '+quandoFs(i.dd)}</span>${N(Math.abs(i.dd.fs.sobra))}<small>${i.da.fs.sobra<-.005?'Já passava em':'Antes:'} ${R$(Math.abs(i.da.fs.sobra))}</small></li>`);
+  else if(i.mesmo)L.push(`<li><span>☀️</span><span>Por fim de semana, em ${mm}</span>${N(i.dd.fs.cota)}<small>Antes: ${R$(i.da.fs.cota)}</small></li>`);
   L.push(`<li><span>🗓️</span><span>${i.rb<-.005?'Além do limite de '+mm:'Resta do limite de '+mm}</span>${N(Math.abs(i.rb))}${trilho(i.lim-i.ra,i.lim-i.rb,i.lim)}</li>`);
   L.push(`<li><span>${cartao(g)?'💳':EMP[g.pag]||'🏦'}</span><span>${cartao(g)?'Na fatura de '+fatNome(primeira(P,g)):`Sai ${saiDe(g)} em `+mm}</span><b class="n">${cartao(g)?'+ ':''}${R$(g.valor/g.n)}</b>${g.n>1?`<small>${esc(fatTxt(g))}</small>`:''}</li>`);
   if(g.pag==='Poupança'||g.pag==='Carteira')L.push(`<li><span>🌿</span><span>Nas suas contas, no fim de ${mm}</span>${N(i.b.saldo[i.m])}<small>Eram ${R$(i.a.saldo[i.m])}. ${g.pag==='Carteira'?'O dinheiro da carteira':'A poupança'} faz parte desse total.</small></li>`);
@@ -819,22 +835,24 @@ function passos(m,s){
   if(pj)L.push(['Adiar os projetos incluídos',pj]);if(al)L.push(['Último passo: sair do aluguel, por mês',Math.abs(Math.min(...al.v))]);
   return`<p style="margin-top:14px"><b>O que cada passo resolve</b></p><dl>${L.map(([a,b])=>`<div class="kv"><dt>${a}</dt><dd>${N(b)}</dd></div>`).join('')}</dl>`;
 }
+/* o que cabe agora e em cada fim de semana que falta */
+function segueFs(){const f=D.fs,q=quandoFs(D),nada=f.sobra<.005,dep=!f.depois?'':`${f.depois===1?'no fim de semana seguinte':`em cada um dos ${f.depois} fins de semana seguintes`}`;return nada?`segurar as compras ${q}${dep?`, e ficar em ${R$(f.prox)} ${dep}`:''}`:`ficar em ${R$(f.sobra)} ${q}${dep?`, e em ${R$(f.prox)} ${dep}`:''}`}
 function mes(){
   if(!P)return;const m=mv??R.t.m,at=m===R.t.m&&!R.t.fim,fut=m>R.t.m||(at&&R.t.previa),s=situacao(P,G,H,R,m),lim=P.limite[m],ga=R.gasto[m],DD=DIAS(m),mm=MESES[m];
   $('m-tit').textContent=Mai(mm);$('m-ant').disabled=!m;$('m-prox').disabled=m===11;
   let fr,px;const rs=lim-ga,dr=at&&R.t.dia?DD-R.t.dia:0;
-  if(fut){fr=`${Mai(mm)} ${at?'começa amanhã':'ainda não começou'}. O limite para as compras é de ${R$(lim)}, cerca de ${R$(lim/DD)} por dia.`;px=ga?`Já há ${R$(ga)} lançados neste mês.`:m<11?`O teto, com a renda prevista para ${MESES[m+1]}, é de ${R$(R.teto[m])}.${Math.abs(R.teto[m]-lim)<.01?' É igual ao limite: passar dele já usa a reserva.':''}`:''}
-  else if(s.tipo==='ordem'){fr=at?(s.cedo?`Você usou ${pc(ga/lim)} do limite. Nos primeiros 4 dias, a leitura olha só o que já foi gasto.`:`No ritmo atual, ${mm} fecha em ${R$(s.prev)}, dentro do limite de ${R$(lim)}.`):`${Mai(mm)} fechou em ${R$(ga)}, dentro do limite.`;px=at&&dr?`Próximo passo: siga em até ${R$(Math.max(0,rs)/dr)} por dia, a partir de amanhã.`:'Leve a sobra para a reserva. 💚'}
-  else if(s.tipo==='atencao'){fr=`A previsão é fechar em ${R$(s.prev)}: ${R$(s.prev-lim)} além do limite e ainda dentro do teto. O mês seguinte se paga, e a reserva cresce menos.`;px=dr&&rs>0?`Próximo passo: ${R$(rs/dr)} por dia trazem o mês de volta ao limite.`:'Próximo passo: segurar as compras até o fim do mês.'}
-  else{fr=s.passou&&s.prev>lim?`${at&&!s.cedo?`No ritmo atual, ${mm} fecharia em ${R$(s.prev)}`:`${Mai(mm)} está em ${R$(ga)}`}, acima do teto de ${R$(Math.max(0,s.teto))}.`:`O saldo previsto para o fim de ${MESES[Math.min(11,m+1)]} é de ${R$(s.saldoPrev)}, abaixo do plano e do menor saldo que você aceita.`;px=dr&&rs>0?`Próximo passo: segurar em ${R$(rs/dr)} por dia recoloca ${mm} no plano.`:'Próximo passo: segurar o cartão até o fim do mês.'}
+  if(fut){fr=`${Mai(mm)} ${at?'começa amanhã':'ainda não começou'}. O limite para as compras é de ${R$(lim)}, ${R$(lim/fins(m).length)} para cada um dos ${fins(m).length} fins de semana.`;px=ga?`Já há ${R$(ga)} lançados neste mês.`:m<11?`O teto, com a renda prevista para ${MESES[m+1]}, é de ${R$(R.teto[m])}.${Math.abs(R.teto[m]-lim)<.01?' É igual ao limite: passar dele já usa a reserva.':''}`:''}
+  else if(s.tipo==='ordem'){fr=at?(s.cedo?`Você usou ${pc(ga/lim)} do limite. Nos primeiros 4 dias, a leitura olha só o que já foi gasto.`:`No ritmo atual, ${mm} fecha em ${R$(s.prev)}, dentro do limite de ${R$(lim)}.`):`${Mai(mm)} fechou em ${R$(ga)}, dentro do limite.`;px=at&&dr?`Próximo passo: ${segueFs()}.`:'Leve a sobra para a reserva. 💚'}
+  else if(s.tipo==='atencao'){fr=`A previsão é fechar em ${R$(s.prev)}: ${R$(s.prev-lim)} além do limite e ainda dentro do teto. O mês seguinte se paga, e a reserva cresce menos.`;px=dr&&rs>0?`Próximo passo, para voltar ao limite: ${segueFs()}.`:'Próximo passo: segurar as compras até o fim do mês.'}
+  else{fr=s.passou&&s.prev>lim?`${at&&!s.cedo?`No ritmo atual, ${mm} fecharia em ${R$(s.prev)}`:`${Mai(mm)} está em ${R$(ga)}`}, acima do teto de ${R$(Math.max(0,s.teto))}.`:`O saldo previsto para o fim de ${MESES[Math.min(11,m+1)]} é de ${R$(s.saldoPrev)}, abaixo do plano e do menor saldo que você aceita.`;px=dr&&rs>0?`Próximo passo, para ${mm} voltar ao plano: ${segueFs()}.`:'Próximo passo: segurar o cartão até o fim do mês.'}
   poe('m-sit').h=`<span class="chip ${fut?'':s.tipo}">${fut?'🌱 Pela frente':ROT[s.tipo]}</span><p style="margin-top:12px;font-size:1.06rem">${esc(fr)}</p>${px?`<p style="margin-top:8px"><b>${esc(px)}</b></p>`:''}${!fut&&s.tipo==='ajustar'?passos(m,s):''}`;
   const cel=[['Gasto até agora',R$(ga),1],[rs<0?'Além do limite':'Resta do limite',R$(Math.abs(rs))],[at&&!fut?(s.cedo?'Previsão no ritmo (ainda cedo)':'Previsão no ritmo'):'Limite do mês',at&&!fut?R$(s.ritmo):R$(lim)],['Teto do cartão',s.teto==null?'–':R$(s.teto)]];
   poe('m-stats').h=cel.map(c=>`<div${c[2]?' class="f"':''}><dt>${c[0]}</dt><dd class="n">${c[1]}</dd></div>`).join('');
-  $('m-gsub').textContent=`A linha marca a média do plano: ${R$(lim/DD)} por dia. Em laranja, os dias que passaram da cota.`;barras(m);
+  $('m-gsub').textContent='Ao fundo, os fins de semana. Em laranja, os gastos dos que passaram da cota.';barras(m);
   const pre='2027-'+String(m+1).padStart(2,'0'),doM=vivos().filter(g=>g.data.startsWith(pre)),cs={};doM.forEach(g=>cs[g.cat]=(cs[g.cat]||0)+g.valor);
   const co=Object.entries(cs).sort((a,b)=>b[1]-a[1]);
   poe('m-cats').h=co.length?co.map(([c,v])=>`<div class="lin"><div><span>${EMO[c]||'✨'} ${esc(c)}</span>${N(v)}</div><div class="trilho"><i style="width:${v/co[0][1]*100}%"></i></div><small>${pc(v/lim)} do limite · pede ${R$(v*porCem(m))} em vendas</small></div>`).join(''):`<p class="vazio">Nenhum gasto em ${mm} por enquanto. 🌱</p>`;
-  semana();
+  fdsMes(m);
   $('m-fl').hidden=!FX;if(FX)poe('m-fl').h=`<h3>🍱 Flash</h3><p class="mut peq">Fora do limite, da fatura e das contas.</p><div class="kv"><span>Gasto em ${mm}</span>${N(FX.gasto[m])}</div><div class="kv"><span>Recargas em ${mm}</span>${N(FX.recarga[m])}</div><div class="kv"><span>Saldo hoje</span>${N(FX.saldo)}</div>`;
   agenda();
 }
@@ -856,12 +874,11 @@ function marca(k,ok){
 }
 $('m-agc').addEventListener('change',e=>{const k=e.target.dataset.ag;if(k==null)return;const ok=e.target.checked,t=k.slice(11);marca(k,ok);toast(ok?`Concluído: ${t}. ✅`:`De volta à lista: ${t}.`,()=>marca(k,!ok))});
 $('m-agm').onclick=()=>{agT=!agT;agenda()};
-function semana(){
-  const h=deIso(H),dw=(h.getDay()+6)%7,a=new Date(h);a.setDate(h.getDate()-dw);const b=new Date(a);b.setDate(a.getDate()+6);
-  const ia=iso(a),ib=iso(b),gs=vivos().filter(g=>g.data>=ia&&g.data<=ib),v=soma(gs.map(g=>g.valor));let ref=0;
-  for(let i=0;i<7;i++){const d=new Date(a);d.setDate(a.getDate()+i);if(d.getFullYear()===2027)ref+=P.limite[d.getMonth()]/DIAS(d.getMonth())}
-  const f=d=>d.getDate()+' '+AB(d.getMonth());
-  poe('m-sem').h=`<h3>Esta semana</h3><p class="mut peq">${f(a)} a ${f(b)}</p><div class="lin"><div><span>Gasto na semana</span>${N(v)}</div><div class="trilho"><i class="${v>ref?'al':''}" style="width:${Math.min(100,ref?v/ref*100:0)}%"></i></div><small>A média do plano para estes dias é ${R$(ref)}. ${v<=ref?'Semana dentro do plano. 🌿':'Passou '+R$(v-ref)+': a próxima compensa. 🔄'}</small></div>`;
+/* gastos do mês em cada dia, e a divisão por fim de semana */
+function diasDe(m){const v=Array(DIAS(m)+1).fill(0),pre='2027-'+String(m+1).padStart(2,'0');vivos().filter(g=>g.data.startsWith(pre)).forEach(g=>v[diaDe(g.data)]+=g.valor);return v}
+function fdsMes(m){
+  const f=porFim(P.limite[m],diasDe(m),m,R.t),ult=f.L[f.n-1];
+  poe('m-sem').h=`<h3>Fins de semana</h3><p class="mut peq">De sexta a domingo. O gasto de segunda a quinta conta no fim de semana seguinte${ult.fim>ult.dom?`, e o dos últimos dias de ${MESES[m]}, no último`:''}.</p>`+f.L.map((x,i)=>{const d=x.cota-x.gasto,foi=m<R.t.m||R.t.fim||(f.k!=null&&i<f.k),at=f.k===i&&!R.t.previa&&!R.t.fim;return`<div class="lin"><div><span>${x.sex===x.dom?x.sex:x.sex+' a '+x.dom} ${AB(m)}${at?f.agora==='antes'?' · próximo':' · agora':''}</span>${N(foi||at||x.gasto?x.gasto:x.cota)}</div><div class="trilho"><i class="${d<-.005?'al':''}" style="width:${Math.min(100,x.cota?x.gasto/x.cota*100:x.gasto?100:0)}%"></i></div><small>${foi||at||x.gasto?`Cota de ${R$(x.cota)}. ${d<-.005?'Passou '+R$(-d):(at?'Restam ':'Sobraram ')+R$(d)}.`:'É a cota, sem gastos ainda.'}</small></div>`}).join('');
 }
 $('m-ant').onclick=()=>{mv=Math.max(0,(mv??R.t.m)-1);mes()};$('m-prox').onclick=()=>{mv=Math.min(11,(mv??R.t.m)+1);mes()};
 function copiaTxt(t,ok){navigator.clipboard?.writeText(t).then(()=>toast(ok)).catch(()=>toast('Não consegui copiar aqui. Abra a página no navegador e tente de novo.'))||toast('Este navegador não deixa copiar.')}
@@ -872,11 +889,10 @@ $('m-copia').onclick=()=>{
 /* gráficos */
 const dicaEm=(svg,x,y,h)=>{const d=svg.parentNode.querySelector('.dica');if(!h){d.hidden=true;return}d.hidden=false;d.innerHTML=h;const w=svg.clientWidth,l=d.offsetWidth/2;d.style.left=Math.min(w-l,Math.max(l,x))+'px';d.style.top=y-6+'px'};
 function barras(m){
-  const s=$('m-gr'),w=s.clientWidth;if(!w)return;const h=180,b=22,DD=DIAS(m),pre='2027-'+String(m+1).padStart(2,'0'),v=Array(DD+1).fill(0);vivos().filter(g=>g.data.startsWith(pre)).forEach(g=>v[diaDe(g.data)]+=g.valor);
-  const md=P.limite[m]/DD,mx=Math.max(md*2,...v)*1.08,cw=w/DD,y=q=>(h-b)*(1-q/mx);let ac=0;const co=[0];for(let d=1;d<=DD;d++){co[d]=Math.max(0,P.limite[m]-ac)/(DD-d+1);ac+=v[d]}
-  let o=`<line x1="0" x2="${w}" y1="${h-b}" y2="${h-b}" stroke="#8fb09b"/>`;
-  for(let d=1;d<=DD;d++){const x=(d-1)*cw;if(v[d])o+=`<rect x="${x+1}" y="${y(v[d])}" width="${Math.max(2,cw-2)}" height="${h-b-y(v[d])}" fill="${v[d]>co[d]+.005?'#ffb84d':'#136b48'}"/>`;if(d===1||d%5===0&&d<31)o+=`<text x="${x+cw/2}" y="${h-5}" text-anchor="middle" font-size="13" fill="#4b6355">${d}</text>`}
-  o+=`<line x1="0" x2="${w}" y1="${y(md)}" y2="${y(md)}" stroke="#17a34a" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const s=$('m-gr'),w=s.clientWidth;if(!w)return;const h=180,b=22,DD=DIAS(m),v=diasDe(m),F=porFim(P.limite[m],v,m,R.t).L;
+  const mx=Math.max(P.limite[m]/DD*2,...v)*1.08,cw=w/DD,y=q=>(h-b)*(1-q/mx),passou=d=>{const f=F.find(f=>d>=f.ini&&d<=f.fim);return f&&f.gasto>f.cota+.005};
+  let o=F.map(f=>`<rect x="${(f.sex-1)*cw}" y="0" width="${(f.dom-f.sex+1)*cw}" height="${h-b}" fill="#dff1e5"/>`).join('')+`<line x1="0" x2="${w}" y1="${h-b}" y2="${h-b}" stroke="#8fb09b"/>`;
+  for(let d=1;d<=DD;d++){const x=(d-1)*cw;if(v[d])o+=`<rect x="${x+1}" y="${y(v[d])}" width="${Math.max(2,cw-2)}" height="${h-b-y(v[d])}" fill="${passou(d)?'#ffb84d':'#136b48'}"/>`;if(d===1||d%5===0&&d<31)o+=`<text x="${x+cw/2}" y="${h-5}" text-anchor="middle" font-size="13" fill="#4b6355">${d}</text>`}
   s.innerHTML=o;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('aria-label',`Gasto por dia em ${MESES[m]}. Total ${R$(soma(v))}.`);
   const mv2=e=>{const r=s.getBoundingClientRect(),d=Math.min(DD,Math.max(1,Math.ceil((e.clientX-r.left)/cw)));dicaEm(s,(d-.5)*cw,y(v[d]),`${d} ${AB(m)}: <b>${R$(v[d])}</b>`)};s.onpointermove=mv2;s.onpointerdown=mv2;s.onpointerleave=()=>dicaEm(s);
 }
