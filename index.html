@@ -88,7 +88,7 @@ legend{font-size:.92rem;font-weight:600;padding:0;margin-bottom:6px}
 svg.gr{display:block;width:100%;overflow:visible;font-family:var(--sans);touch-action:pan-y}
 .grw{position:relative;margin-top:14px}.dica{position:absolute;z-index:3;background:var(--tinta);color:#fff;font-size:.875rem;line-height:1.4;padding:7px 10px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.875rem;color:var(--ardosia);margin-top:10px}.leg i{display:inline-block;width:18px;height:10px;margin-right:6px}
-.agenda li{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;padding:13px 0;border-bottom:1px solid var(--linha);align-items:baseline}.agenda li:last-child{border:0}.agenda b{font:700 1rem/1.3 var(--sans)}.agenda small{display:block;color:var(--ardosia);font-size:.875rem}
+.agenda li{border-bottom:1px solid var(--linha)}.agenda li:last-child{border:0}.agenda label{display:grid;grid-template-columns:24px 54px minmax(0,1fr);gap:4px 12px;padding:13px 0;align-items:start;cursor:pointer}.agenda b{font:700 1rem/1.5 var(--sans)}.agenda i{font-style:normal;color:var(--ardosia);white-space:nowrap}.agenda i::before{content:"· "}.agenda .at i{color:var(--tinta);font-weight:700;background:#ffe9b8;padding:1px 6px}.agenda .at i::before{content:none}.agenda small{display:block;color:var(--ardosia);font-size:.875rem;line-height:1.4}.agenda .ok span{text-decoration:line-through;color:var(--ardosia)}.agenda .ok small{display:none}
 table{width:100%;border-collapse:collapse;font-size:.94rem;margin-top:10px}th,td{text-align:right;padding:10px 0 10px 8px;border-bottom:1px solid var(--linha);font-weight:400;vertical-align:baseline}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--ardosia);font-size:.875rem}td.d{font-weight:700}
 .dob{border-bottom:1px solid var(--linha)}.dob>summary{cursor:pointer;padding:15px 0;font:700 1.06rem/1.3 var(--sans);list-style-position:outside;margin-left:18px}.dob>summary::marker{color:var(--folha)}.dob>div{padding:2px 0 18px}
 .fx{display:grid;grid-template-columns:1fr 128px;gap:8px 12px;align-items:center;font-size:.94rem;margin-top:8px}
@@ -176,7 +176,8 @@ body{padding-bottom:64px}
  <div class="card fina"><h3>Por categoria</h3><div id="m-cats"></div></div>
  <div class="card fina" id="m-sem"></div>
  <div class="card fina" id="m-fl" hidden></div>
- <div class="card fina"><h3>Próximas datas</h3><ul class="agenda" id="m-ag"></ul></div>
+ <div class="card fina" id="m-agc"><h3>Próximas datas e decisões</h3><p class="mut peq" id="m-agsub"></p><ul class="agenda" id="m-ag"></ul><button type="button" class="liso" id="m-agm" hidden>Ver todas</button>
+  <details class="dob" id="m-agf" style="border:0" hidden><summary id="m-agft">Concluídas</summary><ul class="agenda" id="m-agl"></ul></details></div>
  </div>
  <button type="button" class="larga" id="m-copia" style="margin-top:16px">Copiar o resumo do mês</button>
 </div></section>
@@ -482,9 +483,16 @@ function vetor(S){
 function num(s){if(typeof s==='number')return s;s=String(s??'').replace(/[^\d,.\-]/g,'');if(!/\d/.test(s))return NaN;const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
  if(c>d)s=s.replace(/\./g,'').replace(',','.');else if(d>c){if(c>=0)s=s.replace(/,/g,'');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'')}return parseFloat(s)}
 
+/* agenda da aba Plano, com o que já está concluído (coluna "Feito?") */
+function agendaDe(A){
+  const nm=v=>String(v??'').trim().toLowerCase(),i=A.findIndex(r=>r&&nm(r[1]).startsWith('agenda')),L=[];if(i<0)return L;
+  for(let k=i+2;k<A.length&&A[k]&&nm(A[k][1]);k++){const d=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(String(A[k][3]||'').trim());if(d)L.push({d:`${d[3]}-${d[2]}-${d[1]}`,t:String(A[k][1]).trim(),c:String(A[k][5]||'').trim(),ok:nm(A[k][4])==='sim'})}
+  return L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+}
 /* dia de vencimento e "Em partes", das colunas Dia e Como paga da aba Plano */
 function enfeita(P,A){
   const nm=v=>String(v??'').trim().toLowerCase(),i=A.findIndex(r=>r&&nm(r[1])==='total que entra');if(i<0)return P;
+  const g=agendaDe(A);if(g.length)P.agenda=g;
   for(const f of P.fixas){const r=A.slice(i+1,i+40).find(r=>r&&nm(r[1])===nm(f.n));if(!r){f.app=true;continue}const d=num(r[2]);delete f.app;f.dia=d>=1&&d<=31?Math.round(d):null;f.partes=nm(r[3])==='em partes'}
   return P;
 }
@@ -503,8 +511,7 @@ function lePlano(A,B,ant,H){
   const dia=x=>{const v=num(x);return v>=1&&v<=31?Math.round(v):null},rf=lado('Dia em que a fatura fecha')[0]||[],rv=lado('Dia em que a fatura vence')[0]||[];
   P.cartoes={Visa:{fecha:dia(rf[15]),vence:dia(rv[15])},Master:{fecha:dia(rf[16]),vence:dia(rv[16])}};
   const sr=acha(A,'Saldo real no fim do mês');P.saldoReal=sr<0?Array(12).fill(null):ln(A,sr,vn);
-  const ag=acha(A,'Agenda');P.agenda=[];if(ag>=0)for(let i=ag+2;i<A.length&&A[i]&&nm(A[i][1]);i++){const d=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(String(A[i][3]||'').trim());if(d&&nm(A[i][4])!=='sim')P.agenda.push({d:`${d[3]}-${d[2]}-${d[1]}`,t:String(A[i][1]).trim(),c:String(A[i][5]||'').trim()})}
-  P.agenda.sort((a,b)=>a.d<b.d?-1:1);
+  P.agenda=agendaDe(A);
   const m0=agora(H).m,g=(t,f)=>ln(B,pega(B,t),f),fi=g('Fixo líquido'),pc=g('% de comissão, se',vn),lq=g('Parte que sobra'),vp=g('Vendas previstas',vn),tp=(B[pega(B,'Tipo de comissão')]||[])[m0+4];
   P.fixo=fi[m0]||fi[0];P.pct=pc[m0]??pc[0]??5;P.liq=lq[m0]||lq[0];P.modo=nm(tp).startsWith('por faixa')?'faixas':'unica';
   P.meta=g('Meta d',vn);for(let m=0;m<12;m++)P.meta[m]=P.meta[m]||P.meta[m-1]||140000;
@@ -515,7 +522,7 @@ function lePlano(A,B,ant,H){
   return P;
 }
 /* só o que vem da planilha, para saber se ela mudou */
-const doPlano=P=>JSON.stringify(['inicio','minimo','fixo','modo','pct','liq','meta','vendaPadrao','vendasPrev','vendasReal','renda','saldoReal','fixas','visa','master','avulsos','limite','projetos','cartoes','agenda','saldoPlano'].map(k=>k==='cartoes'?['Visa','Master'].map(c=>[P.cartoes[c].fecha,P.cartoes[c].vence]):k==='fixas'||k==='avulsos'?P[k].map(f=>[f.n,f.v]):k==='projetos'?P[k].map(f=>[f.n,!!f.on,f.v]):k==='agenda'?P[k].map(a=>[a.d,a.t,a.c]):P[k]));
+const doPlano=P=>JSON.stringify(['inicio','minimo','fixo','modo','pct','liq','meta','vendaPadrao','vendasPrev','vendasReal','renda','saldoReal','fixas','visa','master','avulsos','limite','projetos','cartoes','saldoPlano'].map(k=>k==='cartoes'?['Visa','Master'].map(c=>[P.cartoes[c].fecha,P.cartoes[c].vence]):k==='fixas'||k==='avulsos'?P[k].map(f=>[f.n,f.v]):k==='projetos'?P[k].map(f=>[f.n,!!f.on,f.v]):P[k]));
 </script>
 <script>
 {
@@ -544,7 +551,8 @@ const grupo=(c,k)=>EMO[c]||c===RECARGA?'':k&&k!=='Dia a dia'?k:/^Fatura /.test(c
 const conta_=(p,g,x,c=C)=>calc(p,c.length?[...g,...c]:g,H,x);
 function junta(){
   const g={...srvG};P=srvP;
-  for(const[k,o]of Object.entries(fila)){if(k==='config/plano')P=o.d;else{const id=k.slice(7);if(o.op==='del')delete g[id];else g[id]=o.d}}
+  for(const[k,o]of Object.entries(fila)){if(k==='config/plano')P=o.d;else if(k.startsWith('gastos/')){const id=k.slice(7);if(o.op==='del')delete g[id];else g[id]=o.d}}
+  if(P)for(const[k,o]of Object.entries(fila))if(k.startsWith('feito/')&&P.agenda)P={...P,agenda:P.agenda.map(a=>a.d===o.d.d&&a.t===o.d.t?{...a,ok:o.d.ok}:a)};
   T=Object.entries(g).map(([id,d])=>({...d,id})).filter(d=>typeof d.data==='string'&&typeof d.valor==='number');G=T.filter(d=>!noFlash(d)&&!deConta(d));GF=T.filter(noFlash);C=T.filter(deConta);
 }
 function grava(path,op,d){fila[path]={op,d};LS.gr('fila',fila);junta();tudo();envia()}
@@ -784,8 +792,26 @@ function mes(){
   poe('m-cats').h=co.length?co.map(([c,v])=>`<div class="lin"><div><span>${EMO[c]||'✨'} ${esc(c)}</span>${N(v)}</div><div class="trilho"><i style="width:${v/co[0][1]*100}%"></i></div><small>${pc(v/lim)} do limite · pede ${R$(v*porCem(m))} em vendas</small></div>`).join(''):`<p class="vazio">Nenhum gasto em ${mm} por enquanto. 🌱</p>`;
   semana();
   $('m-fl').hidden=!FX;if(FX)poe('m-fl').h=`<h3>🍱 Flash</h3><p class="mut peq">Fora do limite, da fatura e das contas.</p><div class="kv"><span>Gasto em ${mm}</span>${N(FX.gasto[m])}</div><div class="kv"><span>Recargas em ${mm}</span>${N(FX.recarga[m])}</div><div class="kv"><span>Saldo hoje</span>${N(FX.saldo)}</div>`;
-  poe('m-ag').h=(P.agenda||[]).filter(a=>a.d>=H).slice(0,4).map(a=>{const x=deIso(a.d),q=Math.round((x-deIso(H))/864e5);return`<li><b>${x.getDate()} ${AB(x.getMonth())}</b><span>${esc(a.t)} <span class="mut">(${q===0?'hoje':q===1?'amanhã':'em '+q+' dias'})</span>${a.c?`<small>${esc(a.c)}</small>`:''}</span></li>`}).join('')||'<li>Nenhuma data pela frente.</li>';
+  agenda();
 }
+/* datas e decisões da agenda do Plano: atrasadas primeiro, depois as próximas; o que foi concluído vai para o fim */
+let agT=false,agF=false;
+const podeAg=()=>noClaude||ponte>4,chAg=a=>a.d+'|'+a.t;
+function agenda(){
+  const L=P.agenda||[],ab=L.filter(a=>!a.ok),fe=L.filter(a=>a.ok).sort((a,b)=>a.d<b.d?1:-1),at=ab.filter(a=>a.d<H).length,n=Math.max(7,at);
+  const li=a=>{const x=deIso(a.d),q=Math.round((x-deIso(H))/864e5),p=q<0?q===-1?'era ontem':`atrasada há ${-q} dias`:q===0?'hoje':q===1?'amanhã':`em ${q} dias`;return`<li class="${a.ok?'ok':q<0?'at':''}"><label><input type="checkbox" data-ag="${esc(chAg(a))}"${a.ok?' checked':''}${podeAg()?'':' disabled'}><b>${x.getDate()} ${AB(x.getMonth())}</b><span>${esc(a.t)}${a.ok?'':` <i>${p}</i>`}${a.c?`<small>${esc(a.c)}</small>`:''}</span></label></li>`};
+  $('m-agsub').textContent=ab.length?`${at?`${at} ${at===1?'atrasada':'atrasadas'} e `:''}${ab.length-at} pela frente. Marque o que for concluindo.`:'Tudo concluído. 🎉';
+  poe('m-ag').h=(agT?ab:ab.slice(0,n)).map(li).join('')||'<li class="vazio">Nenhuma data pela frente.</li>';
+  $('m-agm').hidden=ab.length<=n;$('m-agm').textContent=agT?'Ver só as próximas':`Ver todas (${ab.length})`;
+  $('m-agf').hidden=!fe.length;$('m-agft').textContent=`Concluídas (${fe.length})`;poe('m-agl').h=fe.map(li).join('');
+}
+function marca(k,ok){
+  const a=(P.agenda||[]).find(x=>chAg(x)===k);if(!a)return;
+  if(noClaude){const p=structuredClone(P),x=p.agenda.find(x=>chAg(x)===k);x.ok=ok;x.pend=true;grava('config/plano','set',p);autoPl()}
+  else grava('feito/'+k.replace(/[^\w]/g,'').slice(0,60),'set',{d:a.d,t:a.t,ok});
+}
+$('m-agc').addEventListener('change',e=>{const k=e.target.dataset.ag;if(k==null)return;const ok=e.target.checked,t=k.slice(11);marca(k,ok);toast(ok?`Concluído: ${t}. ✅`:`De volta à lista: ${t}.`,()=>marca(k,!ok))});
+$('m-agm').onclick=()=>{agT=!agT;agenda()};
 function semana(){
   const h=deIso(H),dw=(h.getDay()+6)%7,a=new Date(h);a.setDate(h.getDate()-dw);const b=new Date(a);b.setDate(a.getDate()+6);
   const ia=iso(a),ib=iso(b),gs=vivos().filter(g=>g.data>=ia&&g.data<=ib),v=soma(gs.map(g=>g.valor));let ref=0;
@@ -1126,7 +1152,7 @@ function planSt(t){
   if(!noClaude){const q=Object.keys(fila).length;$('pl-st').textContent=q?`${q} ${q===1?'mudança espera':'mudanças esperam'} a internet para ir à planilha.`:'Ligada. Gastos e pagamentos vão na hora para a aba Lançamentos; os do Flash, para a aba Flash; e os saldos, para a aba Saldos.';$('pl-ok').textContent='Buscar as novidades da planilha';difPlano();return}
   $('pl-st').textContent=t||(n?`${n} ${n===1?'mudança ainda não está':'mudanças ainda não estão'} na planilha.`:T.some(g=>!g.morto)?'Tudo o que você lançou já está na planilha. ✅':'Quando houver gastos, eles vão para a aba Lançamentos.');$('pl-ok').disabled=sinc;$('pl-auto').checked=!!(P&&P.planilha.auto);difPlano()}
 /* o plano da planilha mudou? mostra o antes e o depois, e só troca com o ok */
-function novoPlano(){if(!abas||!P)return null;try{const q=lePlano(abas.plano,abas.prox,P,H);return doPlano(q)===doPlano(P)?null:q}catch{return null}}
+function novoPlano(){if(!abas||!P)return null;try{const q=lePlano(abas.plano,abas.prox,P,H);q.agenda=P.agenda;return doPlano(q)===doPlano(P)?null:q}catch{return null}}
 function difPlano(){
   const q=novoPlano(),c=$('pl-dif');c.hidden=!q;if(!q)return;const b=conta_(q,G),m=Math.min(10,R.t.m),l=(t,x,y)=>`<tr><td>${t}</td><td class="n">${R0(x)}</td><td class="n d">${R0(y)}</td></tr>`;
   poe('pl-dif').h=`<p style="margin-top:12px"><b>O plano da planilha está diferente do desta página.</b></p><table><thead><tr><th>Efeito</th><th>Página</th><th>Planilha</th></tr></thead><tbody>${l('Receber em '+AB(m+1),R.sai[m+1],b.sai[m+1])}${l('Renda mínima',R.rendaMin,b.rendaMin)}${l('Menor saldo',R.menor,b.menor)}${l('Saldo em dez',R.saldo[11],b.saldo[11])}${l('Vendas',R.venda[m],b.venda[m])}</tbody></table><button type="button" class="cheio larga" id="pl-usa" style="margin-top:12px">Usar o plano da planilha</button>`;
@@ -1157,9 +1183,11 @@ async function sincroniza(quieto){
     for(const g of T){if(noFlash(g)&&!P.flash)continue;if(g.pl){if(!ok[g.id]){muda(g.id,'del');tr++}}else if(!la[g.id]){if(g.morto)muda(g.id,'del');else if(feitos.has(g.id))ruins++;else if(g.enviado===assina(g)){muda(g.id,'del');tr++}}}
     if(P.flash){const v=num(((await ler("'Flash'!D9"))[0]||[])[0]);if(isFinite(v)&&Math.abs(v-P.flash.saldo)>.005){const p=structuredClone(P);p.flash.saldo=v;fila['config/plano']={op:'set',d:p}}}
     if(P.saldos){const p=structuredClone(fila['config/plano']?.d||P),A=await ler("'Saldos'!B7:F10");if(await trocaSaldos(p,A,(l,v)=>mcp.callTool(S,'update_values',{spreadsheetId:id,range:`'Saldos'!C${l}:E${l}`,values:[v]})))fila['config/plano']={op:'set',d:p}}
+    /* agenda: leva as caixas marcadas para a coluna "Feito?" */
+    const pa=(P.agenda||[]).filter(a=>a.pend);if(pa.length){const A=await ler("'Plano'!A1:F110");for(const a of pa){const l=A.findIndex(r=>r&&String(r[1]||'').trim()===a.t&&dataPl(String(r[3]||'').trim())===a.d);if(l>0)await mcp.callTool(S,'update_values',{spreadsheetId:id,range:`'Plano'!E${l+1}`,values:[[a.ok?'Sim':'']]})}}
     LS.gr('fila',fila);junta();envia();
     abas={plano:await ler("'Plano'!A1:Q110"),prox:await ler("'Próximo mês'!A1:Q45")};
-    {const p=structuredClone(P);enfeita(p,abas.plano);if(JSON.stringify(p.fixas)!==JSON.stringify(P.fixas))grava('config/plano','set',p)}
+    {const p=structuredClone(P);enfeita(p,abas.plano);if(JSON.stringify([p.fixas,p.agenda])!==JSON.stringify([P.fixas,P.agenda]))grava('config/plano','set',p)}
     mal=!!ruins;msg=ruins?`${ruins} ${ruins===1?'linha ficou':'linhas ficaram'} com aviso na planilha. Confira a coluna "O que a planilha entendeu".`:`Planilha em dia. ✅ ${feitos.size?feitos.size+(feitos.size===1?' enviada':' enviadas'):'Nada a enviar'}${tr?`, ${tr} ${tr===1?'mudança trazida':'mudanças trazidas'} de lá`:''}.${novoPlano()?' O plano de lá está diferente: veja abaixo.':''}`;
   }catch(e){mal=true;msg=e?.code==='sem'?'Nesta tela, a página não alcança o Google Sheets. Abra pelo Claude ou copie as linhas abaixo.':ERR[e?.code]||'Não consegui sincronizar agora. Nada se perdeu: os gastos continuam aqui.'}
   sinc=false;tudo();planSt(msg);if(!quieto||mal)toast(msg);
