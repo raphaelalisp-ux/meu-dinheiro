@@ -60,7 +60,7 @@ main>section{padding-bottom:12px}
 .leg.linha{display:grid;gap:4px}.leg.linha i{height:4px;vertical-align:middle}.leg.linha b{color:var(--tinta)}
 .seg.quatro{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.quatro legend{grid-column:1/-1}#b-pag{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(12,minmax(0,1fr))}#b-pag legend{grid-column:1/-1}#b-pag label{grid-column:span 4;line-height:1.2}#b-pag label:nth-of-type(n+4){grid-column:span 3}
 .cta{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}.cta:last-child{border:0}.cta em,.sdo em{flex:none;font-style:normal;font-size:1.3rem;line-height:1.2}.cta span b{display:block;line-height:1.3;overflow-wrap:anywhere}.cta small{display:block;font-size:.875rem;color:var(--ardosia);line-height:1.35}.cta button{min-height:44px;padding:8px 12px;font-size:.94rem}
-.sdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}.sdo label{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.25}.sdo input:not([type=checkbox]){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.sdo small{grid-column:1/-1;font-size:.875rem;line-height:1.4;color:var(--ardosia)}.sdo small.al{color:var(--tinta);background:#ffe9b8;padding:6px 10px}#sd-ok{margin-top:18px}#b,#e,#f,#fl,#x,#x-pix{scroll-margin-top:14px}
+.sdo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}.sdo label{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.25}.sdo input:not([type=checkbox]){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.sdo small{grid-column:1/-1;font-size:.875rem;line-height:1.4;color:var(--ardosia)}.sdo small.al{color:var(--tinta);background:#ffe9b8;padding:6px 10px}#sd-ok{margin-top:18px}#b,#e,#f,#fl,#x{scroll-margin-top:14px}
 .flv{font:700 2.1rem/1.15 var(--sans);letter-spacing:-.035em;margin:6px 0 4px}#fl .kv span{flex:1}#fl-l{border-top:1px solid var(--linha);margin-top:10px}#fl-l:empty{display:none}
 .grade{display:grid;gap:14px;margin-top:16px}.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 legend{font-size:.92rem;font-weight:600;padding:0;margin-bottom:6px}
@@ -107,7 +107,7 @@ html:has(body[data-v=caixinha]){background:#2a1250}.casa body[data-v=caixinha]::
 body[data-v=caixinha] .bloco{background:#6b2fc4;color:#fff}body[data-v=caixinha] .bloco .mut{color:#e9dcff}
 body[data-v=caixinha] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23dcbcff' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")}
 body[data-v=caixinha] #toast{background:#1c0a38;border-color:#9a75d6}body[data-v=caixinha] #toast button{color:#dcbcff}
-#x-cod{width:100%;font:500 .8125rem/1.45 ui-monospace,Menlo,monospace;color:var(--tinta);background:var(--campo);border:1px solid var(--salvia);border-radius:0;padding:12px;resize:none;word-break:break-all}
+#x-cod{width:100%;font:500 .8125rem/1.45 ui-monospace,Menlo,monospace;color:var(--tinta);background:var(--campo);border:1px solid var(--salvia);border-radius:0;padding:12px;resize:none;word-break:break-all;margin-top:10px}#x-cod[hidden]{display:none}#xs{margin-top:22px}#x-ok{margin-top:16px}#xs-v::placeholder{color:var(--dica);opacity:1}.lado{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lado button{white-space:nowrap}#xs-em{margin-top:8px}
 /* ligar à planilha, fora do Claude */
 #ligar{position:fixed;inset:0;z-index:40;overflow:auto;background:#06281c;color:#f1f8f3;display:grid;align-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));color-scheme:dark;--mata:#c4f25c;--sobre:#06281c;--campo:#0b3a2a;--tinta:#f1f8f3;--salvia:#3f7d61;--folha:#c4f25c}
 #ligar form{width:min(440px,100%);margin:auto;display:grid;gap:16px}#ligar h2{font-size:2rem}#ligar p{color:#a9ccb7}
@@ -120,7 +120,7 @@ body{padding-bottom:64px}
 .bar{position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--linha);padding:0 max(16px,calc(50% - 540px));grid-template-columns:repeat(8,auto);justify-content:center;gap:8px}
 .bar a{display:flex;align-items:center;gap:8px;font-size:1rem;padding:0 18px;border-top:0;border-bottom:3px solid transparent;margin:0}.bar [aria-current]{border-bottom-color:var(--folha)}
 .bar .meio{padding:0 18px;border:0}.bar .meio i{position:static;width:40px;height:40px;box-shadow:none}.bar .meio svg{width:22px;height:22px}
-#b,#e,#f,#fl,#x,#x-pix{scroll-margin-top:84px}.tit{padding-top:44px}h2{font-size:2.6rem}.hoje{padding:30px 0 34px}
+#b,#e,#f,#fl,#x{scroll-margin-top:84px}.tit{padding-top:44px}h2{font-size:2.6rem}.hoje{padding:30px 0 34px}
 .hoje .w.cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 56px;align-items:end}.hoje .linha{grid-column:1/-1}.fatos{margin-top:26px}.trilha i{height:22px}
 .col2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}.stats{grid-template-columns:repeat(4,1fr)}.stats.dupla{grid-template-columns:1fr 1fr}
 .comp,.toast{bottom:24px}.card{padding:24px 26px}.bloco{padding:24px 26px}}
@@ -279,29 +279,27 @@ body{padding-bottom:64px}
 </div></section>
 
 <section id="v-caixinha"><div class="w">
- <div class="tit"><h2>🐷 Caixinha</h2><p>O que você receber acima do plano vem para cá e fica separado do dinheiro do mês.</p></div>
+ <div class="tit"><h2>🐷 Caixinha</h2></div>
  <p class="aviso" id="x-velha" hidden>Esta aba precisa do código novo da planilha. Peça ao Claude para atualizar.</p>
  <div id="x-tudo" hidden>
  <div id="x-bloco" class="bloco"></div>
  <div class="col2">
- <div>
- <div class="card" id="x-pix"><h3>Transfira pelo Pix</h3><p class="mut" id="x-pixp"></p><button type="button" class="cheio larga" id="x-copia" style="margin-top:14px">Copiar o código Pix</button>
-  <details class="dob" id="x-codw" style="border:0"><summary>Ver o código</summary><div><textarea id="x-cod" readonly rows="5" aria-label="Código Pix copia e cola"></textarea></div></details></div>
  <form class="card" id="x" autocomplete="off" novalidate>
-  <h3><span id="x-tit">Registrar na caixinha</span></h3>
-  <fieldset class="seg" id="x-tipo" aria-label="O que fazer" style="margin-top:14px"><label><input type="radio" name="xtipo" value="gu" checked>Guardar</label><label><input type="radio" name="xtipo" value="re">Resgatar</label></fieldset>
+  <h3 id="x-tit" hidden>Editar o registro</h3>
+  <fieldset class="seg" id="x-tipo" aria-label="O que fazer"><label><input type="radio" name="xtipo" value="gu" checked>Guardar</label><label><input type="radio" name="xtipo" value="re">Resgatar</label></fieldset>
   <div class="quanto" style="margin-top:12px"><span aria-hidden="true">R$</span><input id="x-v" inputmode="decimal" placeholder="0,00" aria-label="Valor, em reais" enterkeyhint="done"></div>
+  <p class="peq" id="x-imp" aria-live="polite" style="margin-top:10px" hidden></p>
+  <button type="button" class="larga" id="x-copia" style="margin-top:14px">Copiar o Pix</button>
+  <textarea id="x-cod" readonly rows="5" aria-label="Código Pix copia e cola" hidden></textarea>
   <div class="grade"><fieldset class="seg quatro"><legend id="x-onde">De onde saiu</legend><label><input type="radio" name="xpag" value="Conta" checked>Conta corrente</label><label><input type="radio" name="xpag" value="Poupança">Poupança</label><label><input type="radio" name="xpag" value="XP">Conta da XP</label><label><input type="radio" name="xpag" value="Carteira">Dinheiro</label></fieldset>
   <div class="dois"><label class="c">Quando<select id="x-q"><option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="outro">Outro dia</option></select></label><label class="c" id="x-diaw" hidden>Dia<input type="date" id="x-dia" min="2027-01-01" max="2027-12-31"></label></div></div>
-  <div class="imp" id="x-imp" aria-live="polite"></div>
   <p id="x-e" class="aviso" role="alert" hidden></p>
   <button class="cheio larga" id="x-ok">Registrar o depósito</button>
   <button type="button" class="liso larga" id="x-canc" hidden>Cancelar</button>
- </form></div>
- <div>
- <div class="card fina"><h3>Mês a mês</h3><div id="x-mes"></div><p class="mut peq" style="margin-top:12px">Conta salário e comissão, menos o imposto que você registrou em Contas. Outras entradas, como reembolso, não entram. Registre o imposto antes de guardar.</p></div>
- <div class="card fina"><h3>Movimentos</h3><p class="mut peq">O valor guardado não inclui o rendimento.</p><div id="x-l"></div></div>
- </div></div></div>
+ </form>
+ <div class="card"><h3>Movimentos</h3><div id="x-l"></div>
+  <form id="xs" autocomplete="off" novalidate><label class="c">Saldo no app da XP, com rendimentos<span class="lado"><input id="xs-v" inputmode="decimal" enterkeyhint="done"><button class="cheio">Atualizar</button></span></label><p class="peq mut" id="xs-em" hidden></p><p id="xs-e" class="aviso" role="alert" hidden></p></form></div>
+ </div></div>
 </div></section>
 
 <section id="v-simular"><div class="w">
@@ -442,12 +440,15 @@ function calc(P,G,H,extra){
 
 /* caixinha: guarda a remuneração líquida que passou do plano. Depósito sai das contas; resgate volta para elas */
 const CX='Caixinha',CXR='Resgate da caixinha',ehCx=g=>g.cat===CX||g.cat===CXR,REM=['Remuneração fixa','Remuneração variável'];
+const movCx=(L,de,ate)=>r2(soma(L.map(g=>g.morto||!ehCx(g)||g.data<de||ate&&g.data>ate||g.data.slice(0,4)!=='2027'?0:g.cat===CX?g.valor:-g.valor)));
 const refRenda=(P,m)=>P.renda[m]!=null?P.renda[m]:m?r2(liquido(P,P.vendasPrev[m-1]??P.vendaPadrao,m-1)):0;
-function caixinha(P,L){
+function caixinha(P,L,H){
   const z=()=>Array(12).fill(0),rec=z(),imp=z(),gu=z(),re=z();
   for(const g of L){if(g.morto||g.data.slice(0,4)!=='2027')continue;const a=REM.includes(g.cat)?rec:g.cat==='Impostos'?imp:g.cat===CX?gu:g.cat===CXR?re:null;if(a)a[mesDe(g.data)]+=g.valor}
   const ref=rec.map((_,m)=>refRenda(P,m)),liq=rec.map((v,m)=>r2(v-imp[m])),sobra=rec.map((v,m)=>v?r2(Math.max(0,liq[m]-ref[m])):0);
-  return{rec,imp,gu,re,ref,liq,sobra,guardado:r2(soma(gu)),saldo:r2(soma(gu)-soma(re)),para:r2(Math.max(0,soma(sobra)-soma(gu)))};
+  /* saldo informado, do app da XP, já com o rendimento: dali em diante, depósito soma e resgate desconta. "ja" é o que, no dia, já estava nele */
+  const s=(P.cx||{}).saldo,tem=!!s&&s.v!=null&&s.v!=='',saldo=r2(soma(gu)-soma(re)),agora=tem?r2(+s.v-(+s.ja||0)+movCx(L,s.d,H)):saldo;
+  return{rec,imp,gu,re,ref,liq,sobra,guardado:r2(soma(gu)),saldo,agora,rend:tem?r2(agora-saldo):null,em:tem?s.d:null,para:r2(Math.max(0,soma(sobra)-soma(gu)))};
 }
 
 /* o que há para pagar no mês m: contas fixas, faturas e avulsos, com o previsto, o pago e o que falta */
@@ -884,7 +885,7 @@ $('m-ant').onclick=()=>{mv=Math.max(0,(mv??R.t.m)-1);mes()};$('m-prox').onclick=
 function copiaTxt(t,ok){navigator.clipboard?.writeText(t).then(()=>toast(ok)).catch(()=>toast('Não consegui copiar aqui. Abra a página no navegador e tente de novo.'))||toast('Este navegador não deixa copiar.')}
 $('m-copia').onclick=()=>{
   if(!P)return;const m=mv??R.t.m,s=situacao(P,G,H,R,m),cs={};vivos().filter(g=>mesDe(g.data)===m).forEach(g=>cs[g.cat]=(cs[g.cat]||0)+g.valor);
-  copiaTxt([`${Mai(MESES[m])} de 2027, em ${deIso(H).toLocaleDateString('pt-BR')}`,`Situação: ${ROT[s.tipo].replace(/^\S+ /,'')}`,`Gasto: ${R$(R.gasto[m])} de ${R$(P.limite[m])}`,`Previsão no ritmo: ${R$(s.ritmo)}`,m<11&&`Preciso receber em ${MESES[m+1]}: ${R$(R.sai[m+1])}`,m<11&&`Renda prevista em ${MESES[m+1]}: ${R$(R.renda[m+1])}`,m<11&&`Vendas do time de que preciso: ${R$(R.venda[m])}`,`Saldo previsto em dezembro: ${R$(R.saldo[11])}`,`Renda mínima do ano: ${R$(R.rendaMin)}`,((I)=>I.length&&`Contas fixas: pagas ${R$(soma(I.map(i=>i.pago)))}, faltam ${R$(soma(I.map(i=>i.falta)))}`)(contasMes(P,R,m).filter(i=>i.gr==='Fixa')),R.recebido[m]>0&&`Entrou no mês: ${R$(R.recebido[m])}`,CXN.saldo>0&&`Na caixinha: ${R$(CXN.saldo)}`,FX&&`Flash, fora do limite: gasto ${R$(FX.gasto[m])}, saldo ${R$(FX.saldo)}`,`Maiores gastos: ${Object.entries(cs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,v])=>c+' '+R$(v)).join('; ')||'nenhum'}`].filter(Boolean).join('\n').replace(/\u00a0/g,' '),'Resumo copiado. 📋');
+  copiaTxt([`${Mai(MESES[m])} de 2027, em ${deIso(H).toLocaleDateString('pt-BR')}`,`Situação: ${ROT[s.tipo].replace(/^\S+ /,'')}`,`Gasto: ${R$(R.gasto[m])} de ${R$(P.limite[m])}`,`Previsão no ritmo: ${R$(s.ritmo)}`,m<11&&`Preciso receber em ${MESES[m+1]}: ${R$(R.sai[m+1])}`,m<11&&`Renda prevista em ${MESES[m+1]}: ${R$(R.renda[m+1])}`,m<11&&`Vendas do time de que preciso: ${R$(R.venda[m])}`,`Saldo previsto em dezembro: ${R$(R.saldo[11])}`,`Renda mínima do ano: ${R$(R.rendaMin)}`,((I)=>I.length&&`Contas fixas: pagas ${R$(soma(I.map(i=>i.pago)))}, faltam ${R$(soma(I.map(i=>i.falta)))}`)(contasMes(P,R,m).filter(i=>i.gr==='Fixa')),R.recebido[m]>0&&`Entrou no mês: ${R$(R.recebido[m])}`,CXN.agora>0&&`Na caixinha: ${R$(CXN.agora)}`,FX&&`Flash, fora do limite: gasto ${R$(FX.gasto[m])}, saldo ${R$(FX.saldo)}`,`Maiores gastos: ${Object.entries(cs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,v])=>c+' '+R$(v)).join('; ')||'nenhum'}`].filter(Boolean).join('\n').replace(/\u00a0/g,' '),'Resumo copiado. 📋');
 };
 /* gráficos */
 const dicaEm=(svg,x,y,h)=>{const d=svg.parentNode.querySelector('.dica');if(!h){d.hidden=true;return}d.hidden=false;d.innerHTML=h;const w=svg.clientWidth,l=d.offsetWidth/2;d.style.left=Math.min(w-l,Math.max(l,x))+'px';d.style.top=y-6+'px'};
@@ -1070,7 +1071,7 @@ $('sd-l').innerHTML=CT5.map((k,i)=>`<div class="sdo"><label for="sd-${i}"><em ar
 const sdV=i=>{const t=sdr[i];if(t==null||!t.trim())return null;const v=num(t);return isFinite(v)?r2(v):null};
 function pintaSd(){
   if(!SD)return;const tot=soma(SD.map(s=>s.agora));
-  poe('sd-bloco').h=`<p class="mut">Nas suas contas, agora</p><p class="g1 n">${R$(tot)}</p><p>${[FX&&`O Flash tem ${R$(FX.saldo)}`,CXN.saldo>0&&`a caixinha tem ${R$(CXN.saldo)}`].filter(Boolean).join(' e ')}${CXN.saldo>0?'. Ficam':FX?' e fica':''}${FX||CXN.saldo>0?' fora desta soma.':''}</p>`;
+  poe('sd-bloco').h=`<p class="mut">Nas suas contas, agora</p><p class="g1 n">${R$(tot)}</p><p>${[FX&&`O Flash tem ${R$(FX.saldo)}`,CXN.agora>0&&`a caixinha tem ${R$(CXN.agora)}`].filter(Boolean).join(' e ')}${CXN.agora>0?'. Ficam':FX?' e fica':''}${FX||CXN.agora>0?' fora desta soma.':''}</p>`;
   CT5.forEach((k,i)=>{const s=SD[i],ag=s?s.agora:FX?FX.saldo:0;$('sd-'+i).closest('.sdo').hidden=!s&&!FX;if(sdr[i]==null)poeV('sd-'+i,nf.format(ag));
     const v=sdV(i),d=v==null?0:r2(v-ag);let t;
     if(Math.abs(d)>.005)t=`${R$(Math.abs(d))} a ${d>0?'mais':'menos'} que os ${R$(ag)} calculados aqui.`;
@@ -1100,36 +1101,49 @@ const crcPix=s=>{let r=65535;for(let i=0;i<s.length;i++){r^=s.charCodeAt(i)<<8;f
 const pixOk=c=>/^000201.+6304[0-9A-F]{4}$/.test(c||'')&&crcPix(c.slice(0,-4))===c.slice(-4),pixNome=c=>{for(let i=0;i<c.length;){const l=+c.slice(i+2,i+4);if(!(l>=0))return'';if(c.slice(i,i+2)==='59')return c.slice(i+4,i+4+l);i+=4+l}return''};
 function xdata(){const q=$('x-q').value;if(q==='outro')return $('x-dia').value;let d=H;if(q==='ontem'){const x=deIso(H);x.setDate(x.getDate()-1);d=iso(x)}return d<'2027-01-01'?'2027-01-01':d>'2027-12-31'?'2027-12-31':d}
 function rascX(){const gu=ehGu();return{id:'novo',data:xdata(),valor:r2(num($('x-v').value)),cat:gu?CX:CXR,gr:gu?'Projeto':'Entrada',pag:ev('xpag'),n:1,desc:''}}
+/* só avisa quando há algo a decidir: passou da sobra, faltou na conta ou faltou na caixinha */
 function pintaX(){
-  if(!P||!R||!SD)return;const g=rascX(),gu=ehGu();$('x-onde').textContent=gu?'De onde saiu':'Para onde foi';$('x-diaw').hidden=$('x-q').value!=='outro';if(!xe)$('x-ok').textContent=gu?'Registrar o depósito':'Registrar o resgate';
-  if(!(g.valor>0)||!/^2027-\d\d-\d\d$/.test(g.data)){poe('x-imp').h=`<h3>O que muda</h3><p class="peq" style="margin-top:6px">${gu?'Faça o Pix, digite o valor e registre aqui. O dinheiro sai da conta que você escolher e passa para a caixinha.':'Digite quanto voltou da caixinha para a sua conta.'}</p>`;return}
-  const semE=x=>x.id!==xe,m=mesDe(g.data),mm=MESES[m],base=T.filter(semE),Cs=C.filter(semE),a=conta_(P,G,undefined,Cs),b=conta_(P,G,undefined,[...Cs,g]),xa=caixinha(P,base),xb=caixinha(P,[...base,g]),k=CONTAS.findIndex(c=>c[0]===g.pag),sa=saldos(P,base,H)[k],sb=saldos(P,[...base,g],H)[k],al=r2(g.valor-xa.para);
-  const ver=!gu?g.valor>xa.saldo+.005?`Passa dos ${R$(xa.saldo)} guardados. Só confira se a diferença é rendimento.`:'O dinheiro volta para as suas contas.':al<=.005?'Cabe na sobra: o plano do mês segue igual. ✅':xa.para>.005?`${R$(al)} vão além da sobra e saem do dinheiro das contas.`:(soma(xa.sobra)>0?'A sobra já foi guardada':'Ainda não há sobra registrada')+': este valor sai do dinheiro das contas.';
-  poe('x-imp').h=`<h3>O que muda</h3><p class="vered">${esc(ver)}</p><ul><li><span>🐷</span><span>Fica na caixinha</span>${N(xb.saldo)}<small>Antes: ${R$(xa.saldo)}</small></li><li><span>${EMP[g.pag]}</span><span>${sb.agora<-.005?'Falta':'Fica'} ${NAC[g.pag]}</span>${N(Math.abs(sb.agora))}<small>Antes: ${R$(sa.agora)}${Math.abs(sa.agora-sb.agora)<.005?'. O saldo que você informou já inclui este dia':''}</small></li><li><span>🌿</span><span>Nas suas contas, no fim de ${mm}</span>${N(b.saldo[m])}<small>Antes: ${R$(a.saldo[m])}${!gu&&b.saldo[m]-a.saldo[m]<g.valor-.005?'. O resgate aparece aqui depois que a renda do mês entrar':''}</small></li></ul>`;
+  if(!P||!R||!SD)return;const g=rascX(),gu=ehGu();$('x-onde').textContent=gu?'De onde saiu':'Para onde foi';$('x-copia').hidden=!gu;$('x-diaw').hidden=$('x-q').value!=='outro';if(!xe)$('x-ok').textContent=gu?'Registrar o depósito':'Registrar o resgate';
+  const A=[];
+  if(g.valor>0&&/^2027-\d\d-\d\d$/.test(g.data)){
+    const base=T.filter(x=>x.id!==xe),c=caixinha(P,base,H),al=r2(g.valor-c.para),cta=saldos(P,[...base,g],H)[CONTAS.findIndex(c=>c[0]===g.pag)].agora;
+    if(gu&&al>.005)A.push(c.para>.005?`${R$(al)} passam da sobra e saem do dinheiro do mês.`:'Sem sobra, este valor sai do dinheiro do mês.');
+    if(gu&&cta<-.005)A.push(`Vão faltar ${R$(-cta)} ${NAC[g.pag]}.`);
+    if(!gu&&g.valor>c.agora+.005)A.push(`A caixinha tem ${R$(c.agora)}.`);
+  }
+  $('x-imp').hidden=!A.length;$('x-imp').textContent=A.join(' ');
 }
-function limpaX(){xe=null;$('x-v').value='';$('x-q').value='hoje';$('x-dia').value='';$('x-e').hidden=true;$('x-tit').textContent='Registrar na caixinha';$('x-canc').hidden=true;document.querySelector('[name=xtipo][value=gu]').checked=true;pintaX()}
-function guardaX(){vai('caixinha');limpaX();$('x-v').value=nf.format(CXN.para);pintaX();$('x-pix').scrollIntoView({block:'start'})}
-function editaX(id){const g=doId(id);if(!g||g.pl)return;if(vis!=='caixinha')vai('caixinha');limpaX();xe=id;document.querySelector(`[name=xtipo][value=${g.cat===CX?'gu':'re'}]`).checked=true;document.querySelectorAll('[name=xpag]').forEach(r=>r.checked=r.value===g.pag);$('x-v').value=nf.format(g.valor);$('x-q').value='outro';$('x-dia').value=g.data;$('x-tit').textContent='Editar o registro';$('x-ok').textContent='Salvar a mudança';$('x-canc').hidden=false;pintaX();$('x').scrollIntoView({block:'start'})}
+function limpaX(){xe=null;$('x-v').value='';$('x-q').value='hoje';$('x-dia').value='';$('x-e').hidden=true;$('x-tit').hidden=true;$('x-canc').hidden=true;document.querySelector('[name=xtipo][value=gu]').checked=true;pintaX()}
+function guardaX(){vai('caixinha');limpaX();$('x-v').value=nf.format(CXN.para);pintaX();$('x').scrollIntoView({block:'start'})}
+function editaX(id){const g=doId(id);if(!g||g.pl)return;if(vis!=='caixinha')vai('caixinha');limpaX();xe=id;document.querySelector(`[name=xtipo][value=${g.cat===CX?'gu':'re'}]`).checked=true;document.querySelectorAll('[name=xpag]').forEach(r=>r.checked=r.value===g.pag);$('x-v').value=nf.format(g.valor);$('x-q').value='outro';$('x-dia').value=g.data;$('x-tit').hidden=false;$('x-ok').textContent='Salvar a mudança';$('x-canc').hidden=false;pintaX();$('x').scrollIntoView({block:'start'})}
+const podeSx=()=>noClaude||ponte>6;
 function cofre(){
   if(!P)return;const ok=podeConta()&&!!P.saldos,c=CXN,m=R.t.m,mm=MESES[m];$('x-velha').hidden=ok;$('x-tudo').hidden=!ok;if(!ok)return;
-  const ms=MESES.map((_,i)=>i).filter(i=>i<=m||c.rec[i]||c.gu[i]||c.re[i]),com=c.rec[m]>0,falta=r2(c.ref[m]-c.liq[m]);
-  poe('x-bloco').h=`<p class="mut">Guardado até agora</p><p class="g1 n">${R$(c.saldo)}</p>${c.para>.005?`<p>Você recebeu ${R$(c.para)} acima do plano. É o que pode ir para a caixinha. 🎉</p><button type="button" class="cheio larga" data-cx style="margin-top:14px">Guardar ${R$(c.para)}</button>`:`<p>${com?falta>.005?`Em ${mm}, você recebeu ${R$(c.liq[m])} líquidos. Faltam ${R$(falta)} para passar do plano.`:c.sobra[m]>.005?`A sobra de ${mm} já está guardada. 🎉`:`Em ${mm}, você recebeu o valor do plano.`:`O plano de ${mm} é de ${R$(c.ref[m])}. O que entrar acima disso aparece aqui.`}</p>`}`;
-  const cod=(P.cx||{}).pix||'',pok=pixOk(cod);$('x-pixp').textContent=pok?`Para ${pixNome(cod)}. No app do banco, escolha Pix copia e cola${c.para>.005?` e digite ${R$(c.para)}`:' e digite o valor'}.`:cod?'O código guardado na planilha está incompleto. Confira na aba Caixinha.':'O código Pix ainda não chegou da planilha.';$('x-copia').disabled=!pok;$('x-cod').value=pok?cod:'';$('x-codw').hidden=!pok;
-  poe('x-mes').h=`<table><thead><tr><th>Em reais</th><th>Plano</th><th>Recebi</th><th>Sobra</th></tr></thead><tbody>${ms.map(i=>`<tr><td>${Mai(AB(i))}</td><td class="n">${nf.format(c.ref[i])}</td><td class="n">${c.rec[i]?nf.format(c.liq[i]):'–'}</td><td class="n d">${c.sobra[i]?nf.format(c.sobra[i]):'–'}</td></tr>`).join('')}</tbody></table>`;
+  poe('x-bloco').h=`<p class="mut">Saldo</p><p class="g1 n">${R$(c.agora)}</p>${c.rend?`<p>${R$(c.saldo)} guardados ${c.rend<0?'−':'+'} ${R$(Math.abs(c.rend))} de rendimento</p>`:''}${c.para>.005?`<button type="button" class="cheio larga" data-cx style="margin-top:14px">Guardar a sobra de ${R$(c.para)}</button>${c.rec[m]&&!c.imp[m]?'<p class="peq" style="margin-top:10px">Se houver imposto do mês, lance antes em Contas.</p>':''}`:c.liq[m]<=c.ref[m]?`<p>Em ${mm}, guarde o que passar de ${R$(c.ref[m])}.</p>`:''}`;
+  $('x-copia').disabled=!pixOk((P.cx||{}).pix);
   const F=C.filter(g=>!g.morto&&ehCx(g)).sort((x,y)=>x.data<y.data?1:x.data>y.data?-1:(y.em||0)-(x.em||0));
-  poe('x-l').h=F.length?F.map(g=>{const d=g.cat===CX;return`<details class="g" data-id="${esc(g.id)}"${xA.has(g.id)?' open':''}><summary><em>${d?'🐷':'↩️'}</em><span><span class="nome">${d?'Depósito':'Resgate'}</span><small>${+g.data.slice(8,10)} ${AB(mesDe(g.data))} · ${d?'de':'para'} ${esc(ONDE[g.pag])}</small></span><span class="val n">${d?'+ ':'− '}${R$(g.valor)}</span></summary><div class="det">${g.av?`<p class="peq">⚠️ A planilha avisou: ${esc(g.av)}</p>`:''}${g.pl?'<p class="peq mut">Veio da planilha. Para mudar, edite a linha por lá e sincronize.</p>':'<div class="acoes"><button type="button" class="liso" data-ed>Editar</button><button type="button" class="liso" data-ap>Apagar</button></div>'}</div></details>`}).join(''):'<p class="vazio">Os depósitos e os resgates aparecem aqui.</p>';
+  poe('x-l').h=F.length?F.map(g=>{const d=g.cat===CX;return`<details class="g" data-id="${esc(g.id)}"${xA.has(g.id)?' open':''}><summary><em>${d?'🐷':'↩️'}</em><span><span class="nome">${d?'Depósito':'Resgate'}</span><small>${+g.data.slice(8,10)} ${AB(mesDe(g.data))} · ${esc(ONDE[g.pag])}</small></span><span class="val n">${d?'+ ':'− '}${R$(g.valor)}</span></summary><div class="det">${g.av?`<p class="peq">⚠️ A planilha avisou: ${esc(g.av)}</p>`:''}${g.pl?'<p class="peq mut">Veio da planilha. Mude por lá.</p>':'<div class="acoes"><button type="button" class="liso" data-ed>Editar</button><button type="button" class="liso" data-ap>Apagar</button></div>'}</div></details>`}).join(''):'<p class="vazio">Nenhum movimento ainda.</p>';
+  $('xs').hidden=!podeSx();$('xs-v').placeholder=nf.format(c.agora);$('xs-em').hidden=!c.em;$('xs-em').textContent=c.em?`Atualizado em ${+c.em.slice(8,10)} ${AB(mesDe(c.em))}.`:'';
   pintaX();
 }
+/* saldo com o rendimento, como aparece no app da XP */
+$('xs').addEventListener('submit',e=>{
+  e.preventDefault();if(!P)return;const t=$('xs-v').value.trim(),v=r2(num(t)),er=!t||!(v>=0)?'Digite o saldo que aparece no app da XP.':'';$('xs-e').hidden=!er;$('xs-e').textContent=er;if(er)return;
+  const an=structuredClone((P.cx||{}).saldo||null),d=hoje27(),poeS=s=>{const p=structuredClone(P);p.cx={...(p.cx||{}),saldo:{...s,em:Math.max(Date.now(),((p.cx||{}).saldo?.em||0)+2e3)}};grava('config/plano','set',p)};
+  poeS({v,d,ja:movCx(T,d,d)});$('xs-v').value='';document.activeElement?.blur();
+  toast(`Saldo da caixinha: ${R$(CXN.agora)}. 🐷`,()=>poeS(an&&an.v!=null&&an.v!==''?an:{v:'',d,ja:0}));autoPl();
+});
+$('xs').addEventListener('input',()=>{$('xs-e').hidden=true});
 document.addEventListener('click',e=>{if(e.target.closest('[data-cx]'))guardaX()});
 $('x').addEventListener('input',()=>{$('x-e').hidden=true;pintaX()});$('x').addEventListener('change',pintaX);$('x-canc').onclick=limpaX;
-$('x-copia').onclick=()=>{const c=(P.cx||{}).pix;if(!pixOk(c))return;const ok=()=>toast(`Código Pix copiado. Cole no app do banco${CXN.para>.005?` e digite ${R$(CXN.para)}`:''}. 🐷`),nao=()=>{$('x-codw').open=true;$('x-cod').focus();$('x-cod').select();$('x-cod').setSelectionRange(0,999);let foi=false;try{foi=document.execCommand('copy')}catch{}if(foi){ok();return}toast('Não consegui copiar sozinho. O código está selecionado: copie por ele.')};navigator.clipboard?navigator.clipboard.writeText(c).then(ok,nao):nao()};
+$('x-copia').onclick=()=>{const c=(P.cx||{}).pix;if(!pixOk(c))return;const ok=()=>toast('Pix copiado. Cole no app do banco e digite o valor. 🐷'),nao=()=>{$('x-cod').hidden=false;$('x-cod').value=c;$('x-cod').focus();$('x-cod').select();$('x-cod').setSelectionRange(0,999);let foi=false;try{foi=document.execCommand('copy')}catch{}if(foi){$('x-cod').hidden=true;ok();return}toast('Não consegui copiar sozinho. O código está selecionado: copie por ele.')};navigator.clipboard?navigator.clipboard.writeText(c).then(ok,nao):nao()};
 $('x-l').addEventListener('toggle',e=>{const id=e.target.dataset?.id;if(id)e.target.open?xA.add(id):xA.delete(id)},true);
 $('x-l').addEventListener('click',e=>{const id=e.target.closest('details')?.dataset.id;if(e.target.closest('[data-ed]'))editaX(id);if(e.target.closest('[data-ap]'))apaga(id)});
 $('x').addEventListener('submit',e=>{
   e.preventDefault();if(!P)return;const g=rascX(),er=!(g.valor>0)?'Digite o valor.':!/^2027-\d\d-\d\d$/.test(g.data)?'Escolha um dia de 2027.':'';$('x-e').hidden=!er;$('x-e').textContent=er;if(er)return;
   const ant=xe&&doId(xe),id=xe||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),{id:_,...d}=g;d.em=ant?ant.em||Date.now():Date.now();if(ant&&ant.enviado)d.enviado=ant.enviado;
   limpaX();document.activeElement?.blur();grava('gastos/'+id,'set',d);
-  toast(`${ant?'Mudança salva':d.cat===CX?'Guardado':'Resgatado'}: ${R$(d.valor)}. A caixinha tem ${R$(CXN.saldo)}. 🐷`,()=>ant?grava('gastos/'+id,'set',limpo(ant)):grava('gastos/'+id,'del'));autoPl();
+  toast(`${ant?'Mudança salva':d.cat===CX?'Guardado':'Resgatado'}: ${R$(d.valor)}. A caixinha tem ${R$(CXN.agora)}. 🐷`,()=>ant?grava('gastos/'+id,'set',limpo(ant)):grava('gastos/'+id,'del'));autoPl();
 });
 
 /* ---------- aba Simular ---------- */
@@ -1283,8 +1297,12 @@ async function sincroniza(quieto){
     for(const g of T){if(noFlash(g)&&!P.flash)continue;if(g.pl){if(!ok[g.id]){muda(g.id,'del');tr++}}else if(!la[g.id]){if(g.morto)muda(g.id,'del');else if(feitos.has(g.id))ruins++;else if(g.enviado===assina(g)){muda(g.id,'del');tr++}}}
     if(P.flash){const v=num(((await ler("'Flash'!D9"))[0]||[])[0]);if(isFinite(v)&&Math.abs(v-P.flash.saldo)>.005){const p=structuredClone(P);p.flash.saldo=v;fila['config/plano']={op:'set',d:p}}}
     if(P.saldos){const p=structuredClone(fila['config/plano']?.d||P),A=await ler("'Saldos'!B7:F10");if(await trocaSaldos(p,A,(l,v)=>mcp.callTool(S,'update_values',{spreadsheetId:id,range:`'Saldos'!C${l}:E${l}`,values:[v]})))fila['config/plano']={op:'set',d:p}}
-    /* caixinha: o código Pix mora na aba Caixinha */
-    {const c=String(((await ler("'Caixinha'!C5").catch(()=>[]))[0]||[])[0]||'').trim(),b=fila['config/plano']?.d||P;if(c&&(b.cx||{}).pix!==c)fila['config/plano']={op:'set',d:{...structuredClone(b),cx:{pix:c}}}}
+    /* caixinha: o código Pix e o saldo do app da XP moram na aba Caixinha. Do saldo, vale o informado por último */
+    {const A=await ler("'Caixinha'!C5:E8").catch(()=>null);if(A){const b=fila['config/plano']?.d||P,x=b.cx||{},s=x.saldo,c=String((A[0]||[])[0]||'').trim()||x.pix,r=A[3]||[],v=num(r[0]),q=horaPl(r[1]),j=num(r[2])||0;let n=s;
+      if(s&&(s.em||0)>(q?q.em:0)+6e4)await mcp.callTool(S,'update_values',{spreadsheetId:id,range:"'Caixinha'!C8:E8",values:[[s.v??'',serie(s.d)+(s.em-+deIso(s.d))/864e5,s.ja||0]]});
+      else if(q&&isFinite(v)){if(!s||Math.abs((+s.v||0)-v)>.005||s.v===''||s.d!==q.d||Math.abs((+s.ja||0)-j)>.005)n={v,d:q.d,ja:j,em:q.em}}
+      else if(s&&s.v!=='')n=null;
+      if(c!==x.pix||n!==s)fila['config/plano']={op:'set',d:{...structuredClone(b),cx:{...x,pix:c,saldo:n||null}}}}}
     /* agenda: leva as caixas marcadas para a coluna "Feito?" */
     const pa=(P.agenda||[]).filter(a=>a.pend);if(pa.length){const A=await ler("'Plano'!A1:F110");for(const a of pa){const l=A.findIndex(r=>r&&String(r[1]||'').trim()===a.t&&dataPl(String(r[3]||'').trim())===a.d);if(l>0)await mcp.callTool(S,'update_values',{spreadsheetId:id,range:`'Plano'!E${l+1}`,values:[[a.ok?'Sim':'']]})}}
     LS.gr('fila',fila);junta();envia();
@@ -1303,7 +1321,7 @@ $('pl-sai').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.text
 /* ---------- geral ---------- */
 let tt;function toast(t,des){const b=$('toast');b.hidden=false;b.firstElementChild.textContent=t;const u=b.lastElementChild;u.hidden=!des;u.onclick=()=>{b.hidden=true;des()};clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,des?9e3:6e3)}
 const VISTA={gastar(){heroi();pintaFlash();lista();pintaImp()},mes,fatura,comissao:comis,contas,caixinha:cofre,simular:simula,plano:ano};let vis='gastar';
-function tudo(){if(!P){sal();return}R=conta_(P,G);D=doDia(P,G,H);FX=partida()!=null?flash(partida(),GF,H):null;SD=podeConta()?saldos(P,T,H):null;CXN=caixinha(P,T);heroi();VISTA[vis]();sal()}
+function tudo(){if(!P){sal();return}R=conta_(P,G);D=doDia(P,G,H);FX=partida()!=null?flash(partida(),GF,H):null;SD=podeConta()?saldos(P,T,H):null;CXN=caixinha(P,T,H);heroi();VISTA[vis]();sal()}
 function vai(v,h=true){if(!VISTA[v])v='gastar';const mu=v!==vis;vis=v;document.body.dataset.v=v;document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.bar a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h&&location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch{}if(mu){scrollTo(0,0);$('toast').hidden=true;if(v==='mes')mv=null;if(v==='comissao')cm=cr=cv=null;if(v==='contas'){bm=null;sdr={}}if(v==='caixinha')xA=new Set()}if(P)tudo()}
 document.querySelector('.bar').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();vai(a.dataset.v)}});addEventListener('hashchange',()=>vai(location.hash.slice(1),false));
 $('f-cats').innerHTML+=CATS.map(c=>`<label><input type="radio" name="cat" value="${c[2]}" aria-label="${c[2]}"><em aria-hidden="true">${c[0]}</em>${c[1]}</label>`).join('');
